@@ -27,7 +27,7 @@ const MARQUEE_ITEMS = [
 ]
 
 const STATS = [
-  { num: '5', sup: '+', label: 'Years Experience', sub: 'Crafting products across Fintech, SaaS and Health Tech' },
+  { num: '6', sup: '+', label: 'Years Experience', sub: 'Crafting products across Fintech, SaaS and Health Tech' },
   { num: '20', sup: '+', label: 'Projects Shipped', sub: 'MVPs to enterprise scale platforms, zero compromises' },
   { num: '3', label: 'Core Verticals', sub: 'Fintech, SaaS and Health Tech. Deep, not shallow.' },
   { num: 'Global', label: 'Open to Remote', sub: 'Lagos based, available for worldwide collaborations', dark: true },
@@ -143,7 +143,7 @@ export default function Home() {
           label="By the numbers"
           title={
             <>
-              Five years of shipping
+              Six years of shipping
               <br />
               products that matter
             </>
@@ -307,7 +307,7 @@ export default function Home() {
               <img src="/avatar.png" alt="Kehinde Okunola" className="about-avatar" />
               <div className="about-id-text">
                 <span className="about-name">Kehinde Okunola</span>
-                <span className="about-role">Senior Product Designer · Lagos, Nigeria</span>
+                <span className="about-role">Product Designer &amp; UX Lead · Lagos, Nigeria</span>
               </div>
               <span className="chip-badge chip-badge-shadow">
                 <span className="dot dot-live"></span>

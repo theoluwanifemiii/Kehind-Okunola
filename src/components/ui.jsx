@@ -55,7 +55,7 @@ function Brand({ href }) {
       <img src="/avatar.png" alt="Kehinde Okunola" className="nav-avatar" />
       <div className="nav-brand-text">
         <span className="nav-name">Kehinde Okunola</span>
-        <span className="nav-role">Senior Product Designer</span>
+        <span className="nav-role">Product Designer &amp; UX Lead</span>
       </div>
     </a>
   )

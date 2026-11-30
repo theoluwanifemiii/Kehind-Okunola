@@ -19,7 +19,7 @@ function getRoute() {
 // `path` is what Vercel Analytics records for each page. Its automatic tracking
 // ignores the "#/..." part of the URL, so pageviews are reported from here instead.
 const PAGES = {
-  home: { Component: Home, label: 'Home', title: 'Kehinde Okunola — Product Designer', path: '/' },
+  home: { Component: Home, label: 'Home', title: 'Kehinde Okunola — Product Designer & UX Lead', path: '/' },
   'case-study': {
     Component: CaseStudy,
     label: 'Case study',

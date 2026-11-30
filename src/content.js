@@ -5,7 +5,7 @@ export const LINKS = {
   behance: 'https://behance.net/kehindeokunola',
 }
 
-export const CONTACT_EMAIL = 'kehinde@example.com'
+export const CONTACT_EMAIL = 'kehdedaniel@gmail.com'
 
 export const ROUTES = {
   home: '#/',

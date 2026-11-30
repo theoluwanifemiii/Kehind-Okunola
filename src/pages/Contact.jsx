@@ -257,7 +257,7 @@ export default function Contact() {
                 </Field>
 
                 <div className="cf-submit-row">
-                  <span className="cf-note">I usually reply within [REPLY TIME].</span>
+                  <span className="cf-note">I usually reply within 24 hours.</span>
                   <button type="submit" className="btn-p">
                     <span className="shine" aria-hidden="true"></span>
                     Send message
