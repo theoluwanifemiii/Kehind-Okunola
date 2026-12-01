@@ -633,7 +633,93 @@ PROJECTS.push({
 })
 
 // Designs with motion come first: they are what interviewers see first.
-const ORDER = ['msc-website', 'market', 'square', 'eco-hero', 'sapa-pay', 'one-two-way-ticketing', 'transgas']
+PROJECTS.push({
+  slug: 'wsss',
+  name: 'WSSS',
+  title: 'A study-abroad portal, from university match to offer letter',
+  category: 'Ed Tech · Web App',
+  tags: ['Ed Tech', 'Web App', 'Dashboard', 'Matching'],
+  summary:
+    'A student portal that matches you with universities through a short psychometric test, then lets you apply, upload documents and track every application in one place.',
+  lede:
+    'Applying to study abroad means juggling dozens of university sites, agents, emails and spreadsheets. WSSS brings it into one portal: take a short test, get matched with universities that fit you, apply, and follow each application from submission to offer.',
+  cover: '/work/wsss/wsss-poster.jpg',
+  coverVideo: '/work/wsss/wsss-motion.mp4',
+  meta: [
+    { label: 'My role', value: 'Product Designer' },
+    { label: 'Product', value: 'WSSS student portal' },
+    { label: 'Scope', value: 'Website, web app · 90+ screens' },
+    { label: 'Tools', value: 'Figma' },
+  ],
+  story: {
+    label: 'The brief',
+    title: 'One portal instead of fifty tabs',
+    body: [
+      'Students applying abroad usually start with a guess: a country they have heard of, a school a friend went to. Then come the application forms, test scores, transcripts, fees and long silences while they wait for news.',
+      'WSSS wanted a single portal that takes the guesswork out of choosing a school and keeps students informed at every step, with access to 1,500+ partner universities.',
+    ],
+  },
+  problem: {
+    title: 'Where students get lost',
+    body: [
+      'Choosing: students did not know which schools fit their grades, budget and goals, so they applied widely and hoped.',
+      'Waiting: once an application was sent, there was no clear view of fees, documents or decisions, so students chased advisors for updates.',
+    ],
+  },
+  solution: {
+    title: 'Match first, then track everything',
+    body: [
+      'A short psychometric test asks what students enjoy and what they are good at, then returns suggested matches with the facts that matter up front: ranking, location, tuition, scholarships, deadline and entry requirements.',
+      'After applying, one Applications & Offers table shows every school with its fee status and decision status, so students always know what is paid, what is pending and where an offer has arrived.',
+    ],
+  },
+  insights: {
+    label: 'Key decisions',
+    title: 'What shaped the design',
+    sub: 'The choices that turn a stressful process into a clear set of next steps.',
+    items: [
+      {
+        title: 'Next steps, always visible',
+        body: 'The dashboard opens with “Next steps”, a profile-completion ring and a named advisor, so a new student always knows what to do next and who to ask.',
+      },
+      {
+        title: 'Facts on the card',
+        body: 'Each match card shows tuition per year, scholarship availability, deadline and IELTS or GPA requirements, so students can compare schools without opening each one.',
+      },
+      {
+        title: 'Two statuses, not one',
+        body: 'Fee status (Paid, Unpaid, Waived) and decision status (In process, Approved, Offer received) sit side by side, separating what the student must do from what the school is doing.',
+      },
+    ],
+  },
+  processTitle: 'The student journey',
+  processSub: 'From the landing page to an offer letter, in five steps.',
+  galleryTitle: 'The designs',
+  process: [
+    { step: 'Register', items: ['Sign up and verify email', 'Create your profile'] },
+    { step: 'Get matched', items: ['Psychometric test', 'Suggested universities'] },
+    { step: 'Apply', items: ['Upload transcripts and scores', 'Pay the application fee'] },
+    { step: 'Track', items: ['Fee and decision status', 'Notifications'] },
+    { step: 'Depart', items: ['Visa support', 'Pre-departure help'] },
+  ],
+  gallery: [
+    { src: '/work/wsss/dashboard.jpg', caption: 'Dashboard: next steps, profile progress, suggested programmes, advisor and events' },
+    { src: '/work/wsss/test-flow.jpg', caption: 'Psychometric test to suggested matches, with the deciding facts on each card' },
+    { src: '/work/wsss/applications.jpg', caption: 'Applications & Offers: fee status and decision status for every school' },
+  ],
+  outcome: {
+    title: 'What I delivered',
+    items: [
+      { title: '90+ screens', body: 'Landing page, sign-up and recovery, psychometric test, matches, school pages, applications, documents, profile and payments.' },
+      { title: 'One journey', body: 'A connected flow from first visit to offer letter, with the same status language everywhere.' },
+      { title: 'Ready to build', body: 'Reusable cards, tables, status chips and form patterns across the student portal and a partner portal.' },
+    ],
+  },
+  conclusion:
+    'WSSS turns studying abroad from a pile of tabs and unanswered emails into one portal: find schools that fit, apply with confidence and always know where you stand.',
+})
+
+const ORDER = ['msc-website', 'market', 'square', 'wsss', 'eco-hero', 'sapa-pay', 'one-two-way-ticketing', 'transgas']
 PROJECTS.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug))
 
 export const getProject = (slug) => PROJECTS.find((p) => p.slug === slug)
