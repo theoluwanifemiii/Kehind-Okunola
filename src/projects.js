@@ -643,8 +643,8 @@ PROJECTS.push({
     'A student portal that matches you with universities through a short psychometric test, then lets you apply, upload documents and track every application in one place.',
   lede:
     'Applying to study abroad means juggling dozens of university sites, agents, emails and spreadsheets. WSSS brings it into one portal: take a short test, get matched with universities that fit you, apply, and follow each application from submission to offer.',
-  cover: '/work/wsss/wsss-poster.jpg',
-  coverVideo: '/work/wsss/wsss-motion.mp4',
+  cover: '/work/wsss/wsss-landing-poster.jpg',
+  coverVideo: '/work/wsss/wsss-landing-motion.mp4',
   meta: [
     { label: 'My role', value: 'Product Designer' },
     { label: 'Product', value: 'WSSS student portal' },
@@ -703,7 +703,7 @@ PROJECTS.push({
     { step: 'Depart', items: ['Visa support', 'Pre-departure help'] },
   ],
   gallery: [
-    { video: '/work/wsss/wsss-landing-motion.mp4', poster: '/work/wsss/wsss-landing-poster.jpg', caption: 'The landing page in motion: hero, live stats, school matching, updates, partners and the six-step journey' },
+    { video: '/work/wsss/wsss-motion.mp4', poster: '/work/wsss/wsss-poster.jpg', caption: 'The student portal in motion: dashboard, psychometric test, matches and application tracking' },
     { src: '/work/wsss/landing-full.jpg', tall: true, caption: 'The full landing page (scroll inside the frame)' },
     { src: '/work/wsss/dashboard.jpg', caption: 'Dashboard: next steps, profile progress, suggested programmes, advisor and events' },
     { src: '/work/wsss/test-flow.jpg', caption: 'Psychometric test to suggested matches, with the deciding facts on each card' },
