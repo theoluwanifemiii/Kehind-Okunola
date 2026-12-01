@@ -53,7 +53,7 @@ const SKILLS = [
 ]
 
 const CURRENT = [
-  { icon: GridIcon, title: 'Ark by Tsion', sub: 'Design Lead · Market, Market Square, Ark Ride' },
+  { icon: GridIcon, title: 'Ark by Tsion', sub: 'Design Lead · Market, Market Square, Ark Ride, Vivid AI, Linkapp' },
   { icon: PillIcon, title: 'MediCare Supply Chain', sub: 'Design Lead · Digital health' },
   { icon: UsersIcon, title: 'LGF Staff Portal', sub: 'Design Lead · Staff management & training' },
 ]
