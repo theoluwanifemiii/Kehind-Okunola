@@ -299,6 +299,93 @@ export const PROJECTS = [
 ]
 
 PROJECTS.push({
+  slug: 'msc-website',
+  name: 'MSC Website',
+  title: 'A digital procurement platform for pharmacies in Nigeria',
+  category: 'Live · Health Tech',
+  tags: ['Live', 'Health Tech', 'Website', 'Mid-fi to Hi-fi'],
+  summary:
+    'The marketing website for Medicare Supply Chain, taken from mid-fidelity wireframes to a nine-page high-fidelity design.',
+  lede:
+    'Medicare Supply Chain (MSC) lets pharmacies across Nigeria order medicines from verified suppliers on mobile and web. I designed its website, from mid-fidelity wireframes to the final high-fidelity pages.',
+  cover: '/work/msc/msc-poster.jpg',
+  coverVideo: '/work/msc/msc-motion.mp4',
+  live: 'https://offsite.msc.store/',
+  meta: [
+    { label: 'My role', value: 'Lead, User Experience Design' },
+    { label: 'Company', value: 'Medicare Supply Chain' },
+    { label: 'Scope', value: 'Website · 9 pages' },
+    { label: 'Tools', value: 'Figma' },
+  ],
+  story: {
+    label: 'The brief',
+    title: 'Explain a new way to restock, and earn a pharmacy’s trust',
+    body: [
+      'Many pharmacies still restock through market visits, phone calls and scattered supplier relationships. MSC moves that onto one platform, but a pharmacy owner has to trust it before they register.',
+      'The website had one job: explain what MSC does in plain words, show the product, and make the path to registering or downloading the app obvious.',
+    ],
+  },
+  problem: {
+    title: 'Get the structure right before the polish',
+    body: [
+      'I started in mid-fidelity: real headlines and copy, real page structure, greyscale styling and placeholder images.',
+      'That let the team agree on what each section says and in what order, without getting stuck on colours or photos too early.',
+    ],
+  },
+  solution: {
+    title: 'Then bring it to life',
+    body: [
+      'In high fidelity, the placeholders became the real product: the web app on a laptop, the mobile app on a phone, and step-by-step cards that show how ordering works.',
+      'The teal brand, verified-supplier badges and the “Fake product? Get paid back three times” guarantee all work to build trust.',
+    ],
+  },
+  insights: {
+    label: 'Key decisions',
+    title: 'What shaped the design',
+    sub: 'The choices that moved the page from wireframe to a site pharmacies would trust.',
+    items: [
+      {
+        title: 'Show, don’t just tell',
+        body: 'The hero shows the actual web and mobile apps, so a pharmacy owner sees the product before reading about it.',
+      },
+      {
+        title: 'Every step explained',
+        body: '“How Pharmacies Join MSC” and “How Order Works” break registration and ordering into short numbered steps, removing the fear of the unknown.',
+      },
+      {
+        title: 'Built for Nigeria',
+        body: 'Multi-language support (English, French, Hausa, Igbo and Yoruba) and a clear authenticity guarantee speak to local realities like fake medicines.',
+      },
+    ],
+  },
+  processTitle: 'From wireframe to website',
+  processSub: 'Structure first, then visual design, then the full set of pages.',
+  galleryTitle: 'The designs',
+  process: [
+    { step: 'Structure', items: ['Sitemap and sections', 'Copy-led layout'] },
+    { step: 'Mid-fidelity', items: ['Greyscale wireframes', 'Team review'] },
+    { step: 'High-fidelity', items: ['Brand and imagery', 'Product mockups'] },
+    { step: 'Expand', items: ['About, Careers, Blog', 'Contact and legal pages'] },
+    { step: 'Ship', items: ['Handoff to developers', 'Live at msc.store'] },
+  ],
+  gallery: [
+    { src: '/work/msc/compare.jpg', caption: 'The same hero in mid-fidelity and high-fidelity' },
+    { src: '/work/msc/howitworks.jpg', caption: 'How Order Works: six steps from finding a product to tracking the order' },
+    { src: '/work/msc/pages.jpg', caption: 'More pages: About, Careers, Job application, Blog, Contact and Privacy policy' },
+  ],
+  outcome: {
+    title: 'What I delivered',
+    items: [
+      { title: 'Mid-fi to hi-fi', body: 'A wireframe stage the team could agree on, then a polished final design.' },
+      { title: 'Nine pages', body: 'Home, About, Careers, Job application, Blog, Blog post, Contact, Privacy and Cookie policy.' },
+      { title: 'Live today', body: 'The website is live and helping pharmacies across Nigeria get started with MSC.' },
+    ],
+  },
+  conclusion:
+    'The MSC website turns a new way of buying medicines into something a pharmacy owner can understand and trust in a few seconds, from the first wireframe to the live site.',
+})
+
+PROJECTS.push({
   slug: 'market',
   name: 'Market',
   title: 'Trade. Predict. Win. All on Market.',
@@ -546,7 +633,7 @@ PROJECTS.push({
 })
 
 // Designs with motion come first: they are what interviewers see first.
-const ORDER = ['market', 'square', 'eco-hero', 'sapa-pay', 'one-two-way-ticketing', 'transgas']
+const ORDER = ['msc-website', 'market', 'square', 'eco-hero', 'sapa-pay', 'one-two-way-ticketing', 'transgas']
 PROJECTS.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug))
 
 export const getProject = (slug) => PROJECTS.find((p) => p.slug === slug)

@@ -61,13 +61,19 @@ export default function Project({ project }) {
         <Drift />
         <BackNav href={ROUTES.work} label="Back to work" />
         <div className="cs-hero">
-          <Pill dot="live">{project.coverVideo || project.notice ? '' : 'Case study · '}{project.category}</Pill>
+          <Pill dot="live">{project.notice ? '' : 'Case study · '}{project.category}</Pill>
           <h1 className="cs-h1">{project.title}</h1>
           <p className="cs-lede">{project.lede}</p>
           {project.notice && <p className="pj-notice">{project.notice}</p>}
-          {project.behance && (
+          {(project.behance || project.live) && (
             <div className="btn-row pj-hero-btns">
-              <BehanceButton href={project.behance} />
+              {project.live && (
+                <PrimaryButton href={project.live} target="_blank" rel="noreferrer">
+                  Visit live site
+                  <ArrowUpRightIcon />
+                </PrimaryButton>
+              )}
+              {project.behance && <BehanceButton href={project.behance} />}
             </div>
           )}
           <div className="cs-meta">
@@ -298,6 +304,12 @@ export default function Project({ project }) {
           <div className="btn-row reveal">
             <PrimaryButton href={ROUTES.contact}>Get in Touch</PrimaryButton>
             {project.behance && <BehanceButton href={project.behance} />}
+            {project.live && (
+              <SecondaryButton href={project.live} target="_blank" rel="noreferrer">
+                Visit live site
+                <ArrowUpRightIcon />
+              </SecondaryButton>
+            )}
           </div>
 
           <a href={projectRoute(next.slug)} className="next-card reveal">

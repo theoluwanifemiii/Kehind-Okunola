@@ -185,8 +185,8 @@ export default function Home() {
           <a href={projectRoute('square')} className="peek-card peek-side" aria-label="Square case study">
             <video src="/work/square/square-motion.mp4" poster="/work/square/poster.jpg" autoPlay muted loop playsInline className="peek-img" />
           </a>
-          <a href="#landing" className="peek-card peek-featured" aria-label="AiD landing page">
-            <video src="/work/landing/aid-motion.mp4" poster="/work/landing/aid-poster.jpg" autoPlay muted loop playsInline className="peek-img peek-img-center" />
+          <a href={projectRoute('msc-website')} className="peek-card peek-featured" aria-label="MSC website case study">
+            <video src="/work/msc/msc-motion.mp4" poster="/work/msc/msc-poster.jpg" autoPlay muted loop playsInline className="peek-img peek-img-center" />
           </a>
           <a href={projectRoute('market')} className="peek-card peek-side" aria-label="Market case study">
             <video src="/work/market/market-motion.mp4" poster="/work/market/poster.jpg" autoPlay muted loop playsInline className="peek-img peek-img-center" />
