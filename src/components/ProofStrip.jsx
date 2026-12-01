@@ -1,318 +1,228 @@
 import { useRef } from 'react'
 import { projectRoute } from '../projects.js'
 
-// A slow, looping strip of tactile "widget" cards under the hero. Each widget
-// is a small, real moment from a project, built like a physical object: a soft
-// shell, a glowing gradient panel, a detail row and real buttons.
-// Hovering pauses the strip, lifts and tilts the card, and replays its motion.
+// A slow, looping strip of objects under the hero. Each card takes the form of
+// the thing it represents: a pharmacy receipt, a trading terminal, a stack of
+// result tickets, a people list, a menu picker, a phone and a reward ring.
+// Hovering pauses the strip, lifts and tilts the object, and replays its motion.
 
-const Up = () => <span className="w-arr">↑</span>
-const Right = () => <span className="w-arr">→</span>
+const Swap = ({ a, b, sm }) => (
+  <span className={`w-swap ${sm ? 'sm' : ''}`}>
+    <span className="a">{a}</span>
+    <span className="b">{b}</span>
+  </span>
+)
 
-function Widget({ who, label, value, faces, row, buttons }) {
-  return (
-    <div className="w-shell">
-      <div className="w-panel">
-        <div className="w-top">
-          <span className="w-who">
-            <span className="w-dot" />
-            {who}
-          </span>
-          <span className="w-i">i</span>
-        </div>
-        <span className="w-label">{label}</span>
-        <div className="w-value">{value}</div>
-        {faces}
+/* 1 · MSC: a printed pharmacy receipt */
+const Receipt = () => (
+  <div className="rc">
+    <div className="rc-slot" />
+    <div className="rc-paper">
+      <div className="rc-h">
+        <b>PHARMAX</b>
+        <small>Order #2041 · Ikeja, Lagos</small>
       </div>
-      <div className="w-row">{row}</div>
-      <div className="w-btns">{buttons}</div>
+      <div className="rc-dash" />
+      <div className="rc-li">
+        <span>Amlodipine 10mg</span>
+        <span className="rc-q"><Swap sm a="×1" b="×2" /></span>
+        <span><Swap sm a="₦3,000" b="₦6,000" /></span>
+      </div>
+      <div className="rc-li">
+        <span>Paracetamol 500mg</span>
+        <span className="rc-q">×1</span>
+        <span>₦1,000</span>
+      </div>
+      <div className="rc-li">
+        <span>Vitamin C 1000</span>
+        <span className="rc-q">×1</span>
+        <span>₦500</span>
+      </div>
+      <div className="rc-dash" />
+      <div className="rc-tot">
+        <span>TOTAL</span>
+        <b><Swap a="₦4,500" b="₦7,500" /></b>
+      </div>
+      <div className="rc-bar">
+        {Array.from({ length: 34 }, (_, i) => (
+          <i key={i} style={{ width: [1, 2, 1, 3, 1, 2][i % 6] }} />
+        ))}
+      </div>
+      <span className="rc-stamp">✓ VERIFIED SUPPLIER</span>
     </div>
-  )
-}
-
-const Faces = ({ srcs, big, sq }) => (
-  <div className={`w-faces ${big ? 'big' : ''} ${sq ? 'sq' : ''}`}>
-    {srcs.map((s, i) => (
-      <img key={s + i} src={s} alt="" className={`w-face f${i}`} />
-    ))}
   </div>
 )
 
-const RowItem = ({ icon, title, sub, right }) => (
-  <>
-    <span className="w-ico">{icon}</span>
-    <span className="w-rt">
-      <b>{title}</b>
-      <small>{sub}</small>
-    </span>
-    <span className="w-rv">{right}</span>
-  </>
+/* 2 · Market: a dark trading terminal */
+const CANDLES = [
+  [52, 66, 48, 70], [62, 54, 50, 66], [55, 46, 42, 58], [47, 52, 40, 56], [50, 40, 36, 54],
+  [41, 34, 30, 45], [35, 42, 31, 47], [42, 30, 26, 45], [31, 24, 20, 34], [25, 30, 21, 35],
+  [29, 20, 16, 32], [21, 14, 10, 25],
+]
+const Terminal = () => (
+  <div className="mk">
+    <div className="mk-top">
+      <span className="mk-pair"><i>₿</i>BTC/USDT <em>Perp</em></span>
+      <span className="mk-px">$64,2<span className="mk-tick" /></span>
+    </div>
+    <svg className="mk-chart" viewBox="0 0 300 90" preserveAspectRatio="none">
+      {[22, 45, 68].map((y) => (
+        <line key={y} x1="0" x2="300" y1={y} y2={y} className="mk-grid" />
+      ))}
+      {CANDLES.map(([o, c, h, l], i) => {
+        const x = 14 + i * 23
+        const up = c < o
+        return (
+          <g key={i} className={`mk-c ${up ? 'up' : 'dn'}`} style={{ animationDelay: `${i * 0.06}s` }}>
+            <line x1={x} x2={x} y1={h} y2={l} />
+            <rect x={x - 5} y={Math.min(o, c)} width="10" height={Math.max(3, Math.abs(o - c))} rx="1.5" />
+          </g>
+        )
+      })}
+      <line className="mk-liq" x1="0" x2="300" y1="80" y2="80" />
+    </svg>
+    <span className="mk-liqtag">Liq. $57,982</span>
+    <div className="mk-lev">
+      <span className="mk-sel" />
+      <span>2x</span><span>5x</span><span>10x</span><span>20x</span>
+    </div>
+    <div className="mk-btns">
+      <span className="mk-short">Short</span>
+      <span className="mk-long">Long 10x ↑</span>
+    </div>
+  </div>
+)
+
+/* 3 · AiD: a stack of result tickets */
+const Tickets = () => (
+  <div className="tk">
+    <div className="tk-ghost g2"><span>SS1 · 021</span><em>Pending</em></div>
+    <div className="tk-ghost g1"><span>SS1 · 022</span><em>Pending</em></div>
+    <div className="tk-front">
+      <div className="tk-r1">
+        <span>SS1 · 023</span>
+        <span className="w-chip"><span className="p">Pending</span><span className="r">Released</span></span>
+      </div>
+      <b>Ada Okafor’s report card is ready to release</b>
+      <small>Maths A · English B+ · Physics A</small>
+      <div className="tk-foot">
+        <span className="tk-faces">
+          {['t1', 't2', 't4'].map((t) => <img key={t} src={`/strip/${t}.png`} alt="" />)}
+        </span>
+        <span className="tk-pct">Scores <b className="w-pct" /></span>
+      </div>
+    </div>
+  </div>
+)
+
+/* 4 · Square: a people list with hover, pressed and dim states */
+const People = () => (
+  <div className="sq">
+    <div className="sq-tabs">
+      <span className="on">Nearby <i>4</i></span>
+      <span>Friends</span>
+    </div>
+    <div className="sq-row">
+      <em className="sq-tag blue">IN A ROOM</em>
+      <img src="/strip/t2.png" alt="" />
+      <span><b>Tobi Adeyemi</b><small>✓✓ Join us, we’re live</small></span>
+      <i>3m</i>
+    </div>
+    <div className="sq-row lift">
+      <em className="sq-tag green"><Swap sm a="NEW" b="REQUEST SENT" /></em>
+      <img src="/strip/friendc.png" alt="" />
+      <span><b>Temi Olaide</b><small>12 mutual friends</small></span>
+      <i>1h<u /></i>
+      <span className="sq-hint">Say hi 👋</span>
+    </div>
+    <div className="sq-row dim">
+      <em className="sq-tag blue">IN A ROOM</em>
+      <img src="/strip/t1.png" alt="" />
+      <span><b>Kunle Bada</b><small>Hosting “Afrobeats Fridays”</small></span>
+      <i>3h</i>
+    </div>
+  </div>
+)
+
+/* 5 · GreyFoods: a menu picker wheel */
+const MENU = [
+  ['Fried rice', '#9df06b', '#3a55d9'],
+  ['Moi moi', '#7a1f2b', '#f7c9ef'],
+  ['Pounded yam', '#1f5c4a', '#e6ff6b'],
+  ['Spaghetti', '#ff4a12', '#e6ff4f'],
+  ['Jollof rice', '#ffd0f2', '#3a55d9'],
+  ['Suya wrap', '#9df06b', '#7a1f2b'],
+  ['Ofada stew', '#1f5c4a', '#f7c9ef'],
+]
+const Picker = () => (
+  <div className="pk">
+    <div className="pk-win">
+      <span className="pk-hl" />
+      <div className="pk-reel">
+        {[...MENU, ...MENU].map(([n, o, i], k) => (
+          <div className="pk-it" key={k}>
+            <span className="pk-dot" style={{ '--o': o, '--i': i }} />
+            {n}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div className="pk-pay">
+      <span>₦2,400 · 20–45 mins</span>
+      <span className="pk-btn"><span className="t1">Pay →</span><span className="t2">✓ Paid</span></span>
+    </div>
+  </div>
+)
+
+/* 6 · Sapa Pay: a phone scanning a QR */
+const QR_ON = [0, 1, 2, 4, 5, 6, 7, 9, 11, 13, 14, 15, 17, 18, 20, 22, 24, 26, 27, 28, 30, 31, 32, 34, 35, 38, 40, 42, 43, 44, 45, 46, 48]
+const Phone = () => (
+  <div className="ph">
+    <div className="ph-scr">
+      <span className="ph-island" />
+      <span className="ph-lbl">Scan to pay</span>
+      <div className="ph-cam">
+        <span className="ph-c tl" /><span className="ph-c tr" /><span className="ph-c bl" /><span className="ph-c br" />
+        <div className="ph-qr">
+          {Array.from({ length: 49 }, (_, i) => <i key={i} className={QR_ON.includes(i) ? 'on' : ''} />)}
+        </div>
+        <span className="w-scan" />
+      </div>
+      <div className="ph-amt">₦5,000</div>
+      <small className="ph-to">Mama Nkechi Store</small>
+      <div className="ph-toast"><span>✓</span><div><b>Payment sent</b><small>₦5,000 · just now</small></div></div>
+    </div>
+  </div>
+)
+
+/* 7 · Eco-Hero: a round reward ring */
+const Ring = () => (
+  <div className="eco">
+    <div className="eco-disc">
+      <svg viewBox="0 0 200 200" className="eco-svg">
+        <circle cx="100" cy="100" r="86" className="eco-trk" />
+        <circle cx="100" cy="100" r="86" className="eco-fill" />
+      </svg>
+      <span className="w-bottle" />
+      <div className="eco-c">
+        <small>YOU’VE EARNED</small>
+        <b><Swap a="₦20" b="₦40" /></b>
+        <span>♻ 2 bottles today</span>
+      </div>
+      <span className="eco-plus">+₦20</span>
+    </div>
+    <span className="eco-btn">Book pickup →</span>
+  </div>
 )
 
 const CARDS = [
-  {
-    slug: 'msc-website',
-    name: 'MSC',
-    title: 'Restock a pharmacy in a few taps',
-    grad: ['#4fd1b5', '#0a9e88'],
-    w: (
-      <Widget
-        who="Pharmax"
-        label="CART TOTAL"
-        value={
-          <span className="w-swap">
-            <span className="a">₦4,500</span>
-            <span className="b">₦9,000</span>
-          </span>
-        }
-        row={
-          <RowItem
-            icon={<span className="w-pill" />}
-            title="Amlodipine 10mg"
-            sub="Verified supplier · 30 tabs"
-            right={
-              <span className="w-qty">
-                <span className="w-swap sm">
-                  <span className="a">×1</span>
-                  <span className="b">×2</span>
-                </span>
-              </span>
-            }
-          />
-        }
-        buttons={
-          <>
-            <span className="w-b soft round">−</span>
-            <span className="w-b soft round w-tap">+</span>
-            <span className="w-b dark grow">
-              Checkout <Right />
-            </span>
-          </>
-        }
-      />
-    ),
-  },
-  {
-    slug: 'market',
-    name: 'Market',
-    title: 'Risk shown before you trade',
-    grad: ['#6b6e76', '#1b1c20'],
-    w: (
-      <Widget
-        who="BTC/USDT"
-        label="LEVERAGE"
-        value={<span className="w-lev" />}
-        faces={
-          <div className="w-slider">
-            <span className="trk" />
-            <span className="fil" />
-            <span className="thm" />
-          </div>
-        }
-        row={
-          <RowItem
-            icon={<span className="w-coin">₿</span>}
-            title="Est. liquidation"
-            sub="Shown before you confirm"
-            right={<span className="w-red">$57,982</span>}
-          />
-        }
-        buttons={
-          <>
-            <span className="w-b soft grow">
-              Short <span className="w-arr">↓</span>
-            </span>
-            <span className="w-b green grow w-tap2">
-              Long <Up />
-            </span>
-          </>
-        }
-      />
-    ),
-  },
-  {
-    href: '#landing',
-    name: 'AiD',
-    title: 'From scores entered to results released',
-    grad: ['#8fb6ff', '#2f6fe8'],
-    w: (
-      <Widget
-        who="SS 1 Science"
-        label="SCORES ENTERED"
-        value={<span className="w-pct" />}
-        faces={<Faces srcs={['/strip/t1.png', '/strip/t2.png', '/strip/t4.png', '/strip/t0.png']} />}
-        row={
-          <RowItem
-            icon={<span className="w-book">✎</span>}
-            title="Mrs. Nwosu"
-            sub="Form teacher"
-            right={
-              <span className="w-chip">
-                <span className="p">Pending</span>
-                <span className="r">Released</span>
-              </span>
-            }
-          />
-        }
-        buttons={
-          <>
-            <span className="w-b soft grow">Review</span>
-            <span className="w-b dark grow w-tap3">
-              Release <Up />
-            </span>
-          </>
-        }
-      />
-    ),
-  },
-  {
-    slug: 'square',
-    name: 'Square',
-    title: 'Meet people, not more content',
-    grad: ['#c3a6ff', '#7a4ae0'],
-    w: (
-      <Widget
-        who="Lagos"
-        label="MAKE SOME FRIENDS"
-        value={<span className="w-small">Near you</span>}
-        faces={<Faces big srcs={['/strip/friendc.png', '/strip/t2.png', '/strip/t1.png']} sq />}
-        row={
-          <RowItem
-            icon={<img src="/strip/friendc.png" alt="" className="w-av" />}
-            title="Temi Olaide"
-            sub="@Teemi · 12 mutual"
-            right={<span className="w-badge">New</span>}
-          />
-        }
-        buttons={
-          <>
-            <span className="w-b soft round">✕</span>
-            <span className="w-b dark grow w-tap4">
-              Say hi <span className="w-arr">☺</span>
-            </span>
-          </>
-        }
-      />
-    ),
-  },
-  {
-    href: '#landing',
-    name: 'GreyFoods',
-    title: 'Order a meal in three steps',
-    grad: ['#ffb08f', '#f2603d'],
-    w: (
-      <Widget
-        who="Your order"
-        label="ORDER TOTAL"
-        value="₦2,400"
-        faces={
-          <div className="w-faces big">
-            <img src="/strip/plate.png" alt="" className="w-face w-plate" />
-          </div>
-        }
-        row={
-          <RowItem
-            icon={<span className="w-ico-txt">🛵</span>}
-            title="Jollof & Chicken × 2"
-            sub="Arrives in 20–45 mins"
-            right="Card"
-          />
-        }
-        buttons={
-          <>
-            <span className="w-b soft round">◎</span>
-            <span className="w-b dark grow w-pay">
-              <span className="t1">
-                Pay ₦2,400 <Right />
-              </span>
-              <span className="t2">✓ Paid</span>
-            </span>
-          </>
-        }
-      />
-    ),
-  },
-  {
-    slug: 'sapa-pay',
-    name: 'Sapa Pay',
-    title: 'Pay with a scan, not cash',
-    grad: ['#8b86ff', '#312d81'],
-    w: (
-      <Widget
-        who="Wallet"
-        label="SCAN TO PAY"
-        value="₦5,000"
-        faces={
-          <div className="w-qrwrap">
-            <div className="w-qr">
-              {Array.from({ length: 25 }, (_, i) => (
-                <i key={i} className={[0, 2, 4, 6, 8, 10, 12, 14, 17, 18, 20, 22, 24, 1, 15].includes(i) ? 'on' : ''} />
-              ))}
-              <span className="w-scan" />
-            </div>
-          </div>
-        }
-        row={
-          <RowItem
-            icon={<span className="w-ico-txt">🏪</span>}
-            title="Mama Nkechi Store"
-            sub="QR payment · Lagos"
-            right={<span className="w-paidtag">✓ Paid</span>}
-          />
-        }
-        buttons={
-          <>
-            <span className="w-b soft grow">
-              Receive <span className="w-arr">↓</span>
-            </span>
-            <span className="w-b dark grow w-tap5">
-              Send <Up />
-            </span>
-          </>
-        }
-      />
-    ),
-  },
-  {
-    slug: 'eco-hero',
-    name: 'Eco-Hero',
-    title: 'Recycling that pays you back',
-    grad: ['#9be3b7', '#2f8a5f'],
-    w: (
-      <Widget
-        who="Recycler"
-        label="YOU’VE EARNED"
-        value={
-          <span className="w-swap">
-            <span className="a">₦20</span>
-            <span className="b">₦40</span>
-          </span>
-        }
-        faces={
-          <div className="w-binwrap">
-            <span className="w-bottle" />
-            <span className="w-bin">♻</span>
-          </div>
-        }
-        row={
-          <RowItem
-            icon={<span className="w-ico-txt">🧴</span>}
-            title="Plastic bottles"
-            sub="2 items recycled today"
-            right="+₦20"
-          />
-        }
-        buttons={
-          <>
-            <span className="w-b soft round">♻</span>
-            <span className="w-b dark grow w-tap6">
-              Book pickup <Right />
-            </span>
-          </>
-        }
-      />
-    ),
-  },
+  { slug: 'msc-website', name: 'MSC', title: 'Restock a pharmacy in a few taps', w: 250, el: <Receipt /> },
+  { slug: 'market', name: 'Market', title: 'Risk shown before you trade', w: 330, el: <Terminal /> },
+  { href: '#landing', name: 'AiD', title: 'From scores entered to results released', w: 310, el: <Tickets /> },
+  { slug: 'square', name: 'Square', title: 'Meet people, not more content', w: 320, el: <People /> },
+  { href: '#landing', name: 'GreyFoods', title: 'Order a meal in three steps', w: 280, el: <Picker /> },
+  { slug: 'sapa-pay', name: 'Sapa Pay', title: 'Pay with a scan, not cash', w: 210, el: <Phone /> },
+  { slug: 'eco-hero', name: 'Eco-Hero', title: 'Recycling that pays you back', w: 250, el: <Ring /> },
 ]
 
 function Card({ card, hidden }) {
@@ -343,7 +253,7 @@ function Card({ card, hidden }) {
       ref={ref}
       href={href}
       className="ps-cardwrap"
-      style={{ '--g1': card.grad[0], '--g2': card.grad[1] }}
+      style={{ width: card.w }}
       onMouseMove={onMove}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
@@ -354,7 +264,7 @@ function Card({ card, hidden }) {
         <span className="ps-name">{card.name}</span>
         <span className="ps-title">{card.title}</span>
       </div>
-      <div className="ps-anim">{card.w}</div>
+      <div className="ps-anim">{card.el}</div>
     </a>
   )
 }
