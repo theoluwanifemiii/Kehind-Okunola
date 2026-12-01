@@ -3,6 +3,7 @@ import { LINKS, ROUTES } from '../content.js'
 import { PROJECTS, projectRoute } from '../projects.js'
 import { LIVE_PROJECTS, displayDomain } from '../liveProjects.js'
 import LandingSection from '../components/LandingSection.jsx'
+import ProofStrip from '../components/ProofStrip.jsx'
 import { useReveal } from '../useReveal.js'
 import { Drift, Footer, HomeNav, Pill, PrimaryButton, SectionHead, SecondaryButton } from '../components/ui.jsx'
 import {
@@ -60,8 +61,7 @@ function heroIntro(gsap) {
     .from('.hero-sub', { opacity: 0, y: 20, duration: 0.7 }, 0.45)
     .from('.hero-btn', { opacity: 0, y: 20, duration: 0.7 }, 0.55)
     .from('.marquee-wrap', { opacity: 0, duration: 0.5 }, 0.65)
-    .from('.hero-peek', { opacity: 0, y: '30%', duration: 0.9, ease: 'expo.out' }, 0.65)
-    .from('.peek-card', { opacity: 0, y: 40, duration: 0.7, stagger: 0.1, ease: 'power2.out' }, 0.8)
+    .from('.ps-cardwrap', { opacity: 0, y: 60, duration: 0.8, stagger: 0.06, ease: 'back.out(1.6)' }, 0.65)
 }
 
 const [featured, ...others] = PROJECTS
@@ -181,17 +181,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-peek">
-          <a href={projectRoute('square')} className="peek-card peek-side" aria-label="Square case study">
-            <video src="/work/square/square-motion.mp4" poster="/work/square/poster.jpg" autoPlay muted loop playsInline className="peek-img" />
-          </a>
-          <a href={projectRoute('msc-website')} className="peek-card peek-featured" aria-label="MSC website case study">
-            <video src="/work/msc/msc-motion.mp4" poster="/work/msc/msc-poster.jpg" autoPlay muted loop playsInline className="peek-img peek-img-center" />
-          </a>
-          <a href={projectRoute('market')} className="peek-card peek-side" aria-label="Market case study">
-            <video src="/work/market/market-motion.mp4" poster="/work/market/poster.jpg" autoPlay muted loop playsInline className="peek-img peek-img-center" />
-          </a>
-        </div>
+        <ProofStrip />
       </section>
 
       {/* MARQUEE */}
