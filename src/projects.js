@@ -313,7 +313,7 @@ PROJECTS.push({
   notice:
     'Unreleased concept. This case study explains the thinking behind the design. The assumptions below are hypotheses to test, not research findings.',
   meta: [
-    { label: 'My role', value: 'Product Designer' },
+    { label: 'My role', value: 'Lead Product Designer' },
     { label: 'Status', value: 'Concept · Unreleased' },
     { label: 'Platform', value: 'Mobile app and web' },
     { label: 'Tools', value: 'Figma' },
