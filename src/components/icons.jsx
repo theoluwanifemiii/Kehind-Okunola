@@ -6,6 +6,7 @@ import {
   LuArrowRight,
   LuArrowUpRight,
   LuCheck,
+  LuDownload,
   LuCode,
   LuGlobe,
   LuGraduationCap,
@@ -57,3 +58,4 @@ export const ChatIcon = (props) => <LuMessageCircle size={20} strokeWidth={1.8} 
 export const SearchIcon = (props) => <LuSearch size={20} strokeWidth={1.8} {...hidden} {...props} />
 export const UsersIcon = (props) => <LuUsers size={20} strokeWidth={1.8} {...hidden} {...props} />
 export const VideoIcon = (props) => <LuMonitorPlay size={44} strokeWidth={1.5} {...hidden} {...props} />
+export const DownloadIcon = (props) => <LuDownload size={16} strokeWidth={2} {...hidden} {...props} />

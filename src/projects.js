@@ -312,8 +312,8 @@ PROJECTS.push({
   coverVideo: '/work/msc/msc-motion.mp4',
   live: 'https://offsite.msc.store/',
   meta: [
-    { label: 'My role', value: 'Lead, User Experience Design' },
-    { label: 'Company', value: 'Medicare Supply Chain' },
+    { label: 'My role', value: 'Design Lead' },
+    { label: 'Company', value: 'MediCare Supply Chain' },
     { label: 'Scope', value: 'Website · 9 pages' },
     { label: 'Tools', value: 'Figma' },
   ],
@@ -401,7 +401,7 @@ PROJECTS.push({
   notice:
     'Unreleased concept. This case study explains the thinking behind the design. The assumptions below are hypotheses to test, not research findings.',
   meta: [
-    { label: 'My role', value: 'Lead Product Designer' },
+    { label: 'My role', value: 'Design Lead · Ark by Tsion' },
     { label: 'Status', value: 'Concept · Unreleased' },
     { label: 'Platform', value: 'Mobile app' },
     { label: 'Tools', value: 'Figma' },
@@ -521,7 +521,7 @@ PROJECTS.push({
   notice:
     'Unreleased concept. This case study explains the thinking behind the design. The assumptions below are hypotheses to test, not research findings.',
   meta: [
-    { label: 'My role', value: 'Lead Product Designer' },
+    { label: 'My role', value: 'Design Lead · Ark by Tsion' },
     { label: 'Status', value: 'Concept · Unreleased' },
     { label: 'Platform', value: 'Mobile app and web' },
     { label: 'Tools', value: 'Figma' },

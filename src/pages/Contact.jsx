@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
-import { CONTACT_EMAIL, LINKS, ROUTES } from '../content.js'
+import { CONTACT_EMAIL, CV_URL, LINKS, ROUTES } from '../content.js'
 import { useReveal } from '../useReveal.js'
 import { BackNav, Drift, Pill } from '../components/ui.jsx'
-import { ArrowRightIcon, CheckIcon, LinkedInIcon, MailIcon, PinIcon } from '../components/icons.jsx'
+import { ArrowRightIcon, CheckIcon, DownloadIcon, LinkedInIcon, MailIcon, PinIcon } from '../components/icons.jsx'
 
 const PROJECT_TYPES = ['Fintech', 'SaaS', 'Health Tech', 'Something else']
 
@@ -127,6 +127,15 @@ export default function Contact() {
                   <div className="info-value">Lagos, Nigeria · open to remote</div>
                 </div>
               </div>
+              <a href={CV_URL} target="_blank" rel="noreferrer" className="info-row">
+                <span className="info-icon">
+                  <DownloadIcon size={17} />
+                </span>
+                <div>
+                  <div className="info-label">My CV</div>
+                  <div className="info-value">View or download (PDF)</div>
+                </div>
+              </a>
               <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="info-row">
                 <span className="info-icon">
                   <LinkedInIcon size={15} />

@@ -42,7 +42,7 @@ function getPage(route) {
       path: `/work/${project.slug}`,
     }
   }
-  return { Component: Home, label: 'Home', title: 'Kehinde Okunola — Product Designer & UX Lead', path: '/' }
+  return { Component: Home, label: 'Home', title: 'Kehinde Okunola — Product Designer & Design Lead', path: '/' }
 }
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches

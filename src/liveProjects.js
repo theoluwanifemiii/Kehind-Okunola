@@ -11,7 +11,7 @@ export const LIVE_PROJECTS = [
     image: '/live/msc.jpg',
     category: 'Health Tech',
     description: 'A digital procurement platform where pharmacies across Nigeria order medicines from verified suppliers.',
-    role: 'Lead Product Designer',
+    role: 'Design Lead',
   },
   {
     name: 'Finarium',
@@ -19,7 +19,7 @@ export const LIVE_PROJECTS = [
     image: '/live/finarium.jpg',
     category: 'Fintech · Embedded finance',
     description: 'Lets businesses offer their customers banking, payments, lending and financial services, built right into their product.',
-    role: 'Lead Product Designer',
+    role: 'Design Lead',
   },
   {
     name: 'Famly Cooperative',
@@ -27,7 +27,7 @@ export const LIVE_PROJECTS = [
     image: '/live/famly.jpg',
     category: 'Fintech · Savings',
     description: 'A digital cooperative that helps people save, invest and access interest-free funding, together.',
-    role: 'Lead Product Designer',
+    role: 'Design Lead',
   },
   {
     name: 'Firmly',
@@ -43,7 +43,7 @@ export const LIVE_PROJECTS = [
     image: '/live/goldscarf.jpg',
     category: 'E-commerce · Fashion',
     description: 'A marketplace for designer fashion from independent brands across Africa and beyond, shipped to the UK, US, Nigeria and Europe.',
-    role: 'Product Designer',
+    role: 'Design Lead',
   },
   {
     name: 'Expatray',
@@ -51,7 +51,7 @@ export const LIVE_PROJECTS = [
     image: '/live/expatray.jpg',
     category: 'Marketplace · Services',
     description: 'Connects expats, travellers and locals with verified service providers for beauty, repairs, wellness, tutoring and more.',
-    role: 'Product Designer',
+    role: 'Design Lead',
   },
   {
     name: 'MyGreenwallet',

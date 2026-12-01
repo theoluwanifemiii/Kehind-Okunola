@@ -13,3 +13,5 @@ export const ROUTES = {
   live: '#live',
   contact: '#/contact',
 }
+
+export const CV_URL = '/Kehinde_Okunola_CV.pdf'

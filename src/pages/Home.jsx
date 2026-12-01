@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { LINKS, ROUTES } from '../content.js'
+import { CV_URL, LINKS, ROUTES } from '../content.js'
 import { PROJECTS, projectRoute } from '../projects.js'
 import { LIVE_PROJECTS, displayDomain } from '../liveProjects.js'
 import LandingSection from '../components/LandingSection.jsx'
@@ -13,6 +13,8 @@ import {
   GlobeIcon,
   GridIcon,
   PillIcon,
+  UsersIcon,
+  DownloadIcon,
   StarIcon,
   TargetIcon,
 } from '../components/icons.jsx'
@@ -37,18 +39,36 @@ const STATS = [
   { num: 'Global', label: 'Open to Remote', sub: 'Lagos based, available for worldwide collaborations', dark: true },
 ]
 
-const SKILLS = ['Product Design', 'UX Research', 'Design Systems', 'Prototyping', 'Product Strategy', 'Figma']
+const SKILLS = [
+  'Design Leadership',
+  'Product Strategy & Vision',
+  'End-to-End Product Design',
+  'Design Systems',
+  'UX Research & Usability Testing',
+  'Fintech, Banking & Payments UX',
+  'KYC & Compliance Flows',
+  'Accessibility (WCAG)',
+  'Prototyping',
+  'Figma',
+]
+
+const CURRENT = [
+  { icon: GridIcon, title: 'Ark by Tsion', sub: 'Design Lead · Market, Market Square, Ark Ride' },
+  { icon: PillIcon, title: 'MediCare Supply Chain', sub: 'Design Lead · Digital health' },
+  { icon: UsersIcon, title: 'LGF Staff Portal', sub: 'Design Lead · Staff management & training' },
+]
 
 const VALUES = [
-  { icon: BoltIcon, title: 'Fast and iterative', desc: 'Rapid prototypes, real feedback, better products. I move quickly with conviction.' },
-  { icon: GlobeIcon, title: 'Global mindset', desc: 'Built for Nigerian users, thinking for global markets. Culturally fluent, universally clear.' },
-  { icon: GridIcon, title: 'Systems thinker', desc: 'From design tokens to component libraries, I build foundations that scale with the product.' },
-  { icon: CapIcon, title: 'University of Ilorin', desc: 'Strong analytical foundation, applied to design challenges across three industries.' },
+  { icon: BoltIcon, title: 'Design leadership', desc: 'Led design at 15+ organisations, setting direction, running design reviews and mentoring designers.' },
+  { icon: GlobeIcon, title: 'Global reach', desc: 'Shipped products for teams across Nigeria, the UK, the USA and Australia.' },
+  { icon: GridIcon, title: 'Systems thinker', desc: 'Built and scaled design systems across mobile and web, boosting team efficiency by over 25%.' },
+  { icon: CapIcon, title: 'Education', desc: 'M.Sc., University of Ibadan · B.Sc., University of Ilorin · Google UX Design certificate. Design instructor since 2021.' },
 ]
 
 const FOOTER_LINKS = [
   { label: 'LinkedIn', href: LINKS.linkedin, external: true },
   { label: 'Behance', href: LINKS.behance, external: true },
+  { label: 'CV', href: CV_URL, external: true },
   { label: 'Contact', href: ROUTES.contact },
 ]
 
@@ -326,7 +346,7 @@ export default function Home() {
               <img src="/avatar.png" alt="Kehinde Okunola" className="about-avatar" />
               <div className="about-id-text">
                 <span className="about-name">Kehinde Okunola</span>
-                <span className="about-role">Product Designer &amp; UX Lead · Lagos, Nigeria</span>
+                <span className="about-role">Product Designer &amp; Design Lead · Lagos, Nigeria</span>
               </div>
               <span className="chip-badge chip-badge-shadow">
                 <span className="dot dot-live"></span>
@@ -338,28 +358,38 @@ export default function Home() {
               I believe great design is invisible. It just works, <span>and it feels right.</span>
             </p>
             <p className="about-p">
-              I&rsquo;m a product designer based in Lagos, Nigeria, with deep expertise in{' '}
-              <strong>Fintech, SaaS and Health Tech</strong>. I&rsquo;ve spent years translating human needs
-              into interfaces that are as functional as they are beautiful.
+              I&rsquo;m a Product Designer and Design Lead who has led design at{' '}
+              <strong>15+ organisations across Nigeria, the UK, the USA and Australia</strong>, in fintech,
+              digital banking, cross-border payments, health tech, marketplaces and SaaS.
             </p>
             <p className="about-p">
-              Right now I&rsquo;m solving complex procurement problems for a system that affects millions of
-              Nigerians every day.
+              I own design from research to launch, with a focus on complex, regulated products like KYC
+              onboarding, savings and lending, payments and investing, and on design systems that scale.
             </p>
 
-            <div className="role-card">
-              <div className="role-icon">
-                <PillIcon />
-              </div>
-              <div className="role-info">
-                <div className="role-title">Medicare Supply Chain</div>
-                <div className="role-sub">Currently shaping digital health</div>
-              </div>
-              <span className="chip-badge">
-                <span className="dot dot-ink"></span>
-                Current
-              </span>
+            <div className="role-list">
+              {CURRENT.map(({ icon: Icon, title, sub }) => (
+                <div className="role-card" key={title}>
+                  <div className="role-icon">
+                    <Icon />
+                  </div>
+                  <div className="role-info">
+                    <div className="role-title">{title}</div>
+                    <div className="role-sub">{sub}</div>
+                  </div>
+                  <span className="chip-badge">
+                    <span className="dot dot-ink"></span>
+                    Current
+                  </span>
+                </div>
+              ))}
             </div>
+
+            <a href={CV_URL} download className="btn-p cv-btn">
+              <span className="shine" aria-hidden="true"></span>
+              Download my CV
+              <DownloadIcon />
+            </a>
 
             <div className="skills-head">Skills and expertise</div>
             <div className="skills">
@@ -378,8 +408,8 @@ export default function Home() {
               </div>
               <div className="bento-t">User centered, always</div>
               <div className="bento-d">
-                Every decision traces back to the user. Not trends, not ego, not gut feelings. The person on
-                the other side of the screen is the only stakeholder that counts.
+                Every decision traces back to the user. I turn user research, usability testing and data into
+                products people trust, and growth the business can measure.
               </div>
             </div>
             {VALUES.map(({ icon: Icon, title, desc }) => (

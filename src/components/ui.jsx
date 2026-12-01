@@ -1,5 +1,5 @@
-import { LINKS, ROUTES } from '../content.js'
-import { ArrowLeftIcon, BehanceIcon, LinkedInIcon } from './icons.jsx'
+import { CV_URL, LINKS, ROUTES } from '../content.js'
+import { ArrowLeftIcon, BehanceIcon, DownloadIcon, LinkedInIcon } from './icons.jsx'
 
 // Animated diagonal light bands behind the grey hero areas.
 export function Drift() {
@@ -55,7 +55,7 @@ function Brand({ href }) {
       <img src="/avatar.png" alt="Kehinde Okunola" className="nav-avatar" />
       <div className="nav-brand-text">
         <span className="nav-name">Kehinde Okunola</span>
-        <span className="nav-role">Product Designer &amp; UX Lead</span>
+        <span className="nav-role">Product Designer &amp; Design Lead</span>
       </div>
     </a>
   )
@@ -71,6 +71,10 @@ export function HomeNav() {
           <span className="dot dot-live"></span>
           Available for Work
         </div>
+        <a href={CV_URL} target="_blank" rel="noreferrer" className="nav-cv">
+          <DownloadIcon size={14} />
+          CV
+        </a>
         <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="nav-icon-btn" aria-label="LinkedIn">
           <LinkedInIcon />
         </a>
