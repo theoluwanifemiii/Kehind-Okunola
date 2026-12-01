@@ -66,6 +66,9 @@ function heroIntro(gsap) {
 const [featured, ...others] = PROJECTS
 const pair = others.slice(0, 2)
 const rest = others.slice(2)
+// An odd one out gets a full-width card; the rest sit side by side.
+const restFeatured = rest.length % 2 === 1 ? rest[0] : null
+const restPairs = restFeatured ? rest.slice(1) : rest
 
 function Cover({ project }) {
   if (project.coverVideo) {
@@ -250,9 +253,14 @@ export default function Home() {
               <WorkCard project={project} num={i + 2} key={project.slug} />
             ))}
           </div>
-          {rest.map((project, i) => (
-            <WorkCard project={project} num={i + 4} featured reverse key={project.slug} />
-          ))}
+          {restFeatured && <WorkCard project={restFeatured} num={4} featured reverse />}
+          {restPairs.length > 0 && (
+            <div className="work-pair">
+              {restPairs.map((project, i) => (
+                <WorkCard project={project} num={i + (restFeatured ? 5 : 4)} key={project.slug} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

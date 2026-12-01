@@ -299,6 +299,126 @@ export const PROJECTS = [
 ]
 
 PROJECTS.push({
+  slug: 'market',
+  name: 'Market',
+  title: 'Trade. Predict. Win. All on Market.',
+  category: 'Concept · Fintech',
+  tags: ['Concept', 'Fintech', 'Crypto Trading', 'Mobile'],
+  summary:
+    'An unreleased crypto super-app: portfolio, spot and perps trading, memecoins, predictions, games and a social square, behind one bottom dock.',
+  lede:
+    'Market brings everything a crypto trader does into one app: a portfolio wallet, spot and perpetual trading, memecoins, prediction markets, games, and Square, the social layer. The design challenge was making all of it feel simple, and making risk impossible to miss.',
+  cover: '/work/market/poster.jpg',
+  coverVideo: '/work/market/market-motion.mp4',
+  notice:
+    'Unreleased concept. This case study explains the thinking behind the design. The assumptions below are hypotheses to test, not research findings.',
+  meta: [
+    { label: 'My role', value: 'Lead Product Designer' },
+    { label: 'Status', value: 'Concept · Unreleased' },
+    { label: 'Platform', value: 'Mobile app' },
+    { label: 'Tools', value: 'Figma' },
+  ],
+  story: {
+    label: 'The idea',
+    title: 'One app for everything a trader does',
+    body: [
+      'Crypto traders juggle a wallet, an exchange, a separate app for memecoins, another for predictions, and group chats to talk about it all. Every switch costs time and context.',
+      'Market puts these into four places behind one floating dock: Portfolio, Market, Square and Arkade. You move between holding, trading, talking and playing without leaving the app.',
+    ],
+  },
+  problem: {
+    title: 'Powerful products, scary for beginners',
+    body: [
+      'Perpetual futures let people trade with leverage, so small price moves turn into big gains or big losses. Many new traders use leverage without understanding how close they are to being liquidated.',
+      'Most trading apps are built for experts: dense screens, jargon, and risk details buried below the buy button.',
+    ],
+  },
+  solution: {
+    title: 'Simple on the surface, honest about risk',
+    body: [
+      'A short onboarding explains perps in plain words (“trade price movements without owning the asset”) before anyone opens a position, with a clear Skip for people who already know.',
+      'The trade screen keeps one task per card: pair, price, quantity, leverage, then a summary that shows the estimated liquidation price in red right above the Long and Short buttons.',
+    ],
+  },
+  insights: {
+    label: 'Hypotheses',
+    title: 'What the design is betting on',
+    sub: 'These are the assumptions behind the design. None of them has been tested with users yet.',
+    items: [
+      {
+        title: 'Teach before you trade',
+        body: 'We believe a three-screen explainer before the first perp trade will reduce confused, high-leverage first trades.',
+      },
+      {
+        title: 'Risk where the decision is',
+        body: 'We believe showing liquidation price and fees directly above Long/Short will lead to more cautious leverage than hiding them in a details screen.',
+      },
+      {
+        title: 'One dock, four worlds',
+        body: 'We believe a single floating dock (Portfolio, Market, Square, Arkade) will make a large product feel small enough to explore.',
+      },
+    ],
+  },
+  comparison: {
+    title: 'What already exists',
+    sub: 'A desk review of the closest products, from public sources.',
+    columns: ['Product', 'What it does well', 'Where it falls short', 'What Market takes from it'],
+    rows: [
+      [
+        'Binance',
+        'Deep perpetual futures, with leverage up to 125x on BTC/USDT',
+        'Built for experienced traders; a lot to learn before your first trade',
+        'Leverage presets and a clear order summary',
+      ],
+      [
+        'Polymarket',
+        'Prediction markets where prices between $0 and $1 read as probabilities',
+        'A separate app from where people hold and trade crypto',
+        'Predictions as a tab, not a separate product',
+      ],
+      [
+        'Base app',
+        'An “everything app” that combines social, chat, payments and trading',
+        'Broad and general; not focused on active traders',
+        'Social and trading in one place, which Square brings',
+      ],
+    ],
+    highlight: [
+      'Market',
+      'Portfolio, spot, perps, memecoins, predictions, games and social behind one dock',
+      'Unproven: needs testing with real traders',
+      'Plain-language onboarding and risk shown at the moment of decision',
+    ],
+  },
+  processTitle: 'How the concept came together',
+  processSub: 'From product structure to screens. Validating with real users is the next step.',
+  galleryTitle: 'The screens',
+  process: [
+    { step: 'Structure', items: ['Four worlds: Portfolio, Market, Square, Arkade', 'One floating dock'] },
+    { step: 'Review', items: ['Desk review of exchanges and apps', 'Leverage and risk patterns'] },
+    { step: 'Onboarding', items: ['Introducing Perps', 'What are Perps?', 'Start trading in minutes'] },
+    { step: 'Trading', items: ['Spot and Perps', 'Memecoins', 'Leverage presets'] },
+    { step: 'Next: validate', items: ['User interviews', 'Prototype testing'] },
+  ],
+  gallery: [
+    { src: '/work/market/onboarding.jpg', caption: 'Onboarding: Introducing Perps, What are Perps?, Start trading in minutes' },
+    { src: '/work/market/trading.jpg', caption: 'Trading: Spot with chart, Perps with leverage, and trending Memecoins' },
+    { src: '/work/market/home.jpg', caption: 'Portfolio dashboard, home feed, Arkade games and Manage tokens' },
+  ],
+  outcome: {
+    title: 'What I’d test and revisit next',
+    items: [
+      { title: 'Talk to 8–10 traders', body: 'From first-timers to daily traders: what makes them trust an app with their money?' },
+      { title: 'Test the perps onboarding', body: 'After the three screens, can a new user explain what liquidation means?' },
+      { title: 'Safer leverage defaults', body: 'Test starting the slider at 2x instead of 10x, and adding a clear warning above 20x.' },
+      { title: 'Review nudges', body: 'Lines like “best time to increase your position” push people to trade more. I’d test calmer, more neutral copy.' },
+    ],
+  },
+  conclusion:
+    'Market is a bet that a powerful trading app can still feel calm and clear. The structure and screens are ready; the next step is testing them with real traders, starting with how well they understand the risk.',
+})
+
+PROJECTS.push({
   slug: 'square',
   name: 'Square',
   title: 'Every market needs a square',
