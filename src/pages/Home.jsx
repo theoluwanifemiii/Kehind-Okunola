@@ -4,6 +4,8 @@ import { PROJECTS, projectRoute } from '../projects.js'
 import { LIVE_PROJECTS, displayDomain } from '../liveProjects.js'
 import LandingSection from '../components/LandingSection.jsx'
 import ProofStrip from '../components/ProofStrip.jsx'
+import BeyondSection from '../components/Beyond.jsx'
+import { PKX_ROUTE } from '../pekinsonx.js'
 import { useReveal } from '../useReveal.js'
 import { Drift, Footer, HomeNav, Pill, PrimaryButton, SectionHead, SecondaryButton } from '../components/ui.jsx'
 import {
@@ -62,13 +64,14 @@ const VALUES = [
   { icon: BoltIcon, title: 'Design leadership', desc: 'Led design at 15+ organisations, setting direction, running design reviews and mentoring designers.' },
   { icon: GlobeIcon, title: 'Global reach', desc: 'Shipped products for teams across Nigeria, the UK, the USA and Australia.' },
   { icon: GridIcon, title: 'Systems thinker', desc: 'Built and scaled design systems across mobile and web, boosting team efficiency by over 25%.' },
-  { icon: CapIcon, title: 'Education', desc: 'M.Sc., University of Ibadan · B.Sc., University of Ilorin · Google UX Design certificate. Design instructor since 2021.' },
+  { icon: CapIcon, title: 'Educator & founder', desc: 'Founded Pekinson X in 2021 and trained 5,000+ people. M.Sc., University of Ibadan · B.Sc., University of Ilorin · Google UX certificate.', href: PKX_ROUTE },
 ]
 
 const FOOTER_LINKS = [
   { label: 'LinkedIn', href: LINKS.linkedin, external: true },
   { label: 'Behance', href: LINKS.behance, external: true },
   { label: 'CV', href: CV_URL, external: true },
+  { label: 'Pekinson X', href: PKX_ROUTE },
   { label: 'Contact', href: ROUTES.contact },
 ]
 
@@ -326,6 +329,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* BEYOND DESIGN: PEKINSON X */}
+      <BeyondSection />
+
       {/* ABOUT */}
       <section className="section" id="about">
         <SectionHead
@@ -412,15 +418,21 @@ export default function Home() {
                 products people trust, and growth the business can measure.
               </div>
             </div>
-            {VALUES.map(({ icon: Icon, title, desc }) => (
-              <div className="bento-tile" key={title}>
-                <div className="bento-icon">
-                  <Icon />
-                </div>
-                <div className="bento-t">{title}</div>
-                <div className="bento-d">{desc}</div>
-              </div>
-            ))}
+            {VALUES.map(({ icon: Icon, title, desc, href }) => {
+              const Tag = href ? 'a' : 'div'
+              return (
+                <Tag className={`bento-tile ${href ? 'bento-link' : ''}`} key={title} href={href}>
+                  <div className="bento-icon">
+                    <Icon />
+                  </div>
+                  <div className="bento-t">
+                    {title}
+                    {href && <ArrowUpRightIcon />}
+                  </div>
+                  <div className="bento-d">{desc}</div>
+                </Tag>
+              )
+            })}
           </div>
         </div>
       </section>

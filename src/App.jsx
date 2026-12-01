@@ -5,6 +5,7 @@ import Preloader from './components/Preloader.jsx'
 import Home from './pages/Home.jsx'
 import Project from './pages/Project.jsx'
 import Contact from './pages/Contact.jsx'
+import PekinsonX from './pages/PekinsonX.jsx'
 import { getProject } from './projects.js'
 import './App.css'
 
@@ -18,6 +19,7 @@ function getRoute() {
     if (getProject(slug)) return `work/${slug}`
   }
   if (hash.startsWith('#/contact')) return 'contact'
+  if (hash.startsWith('#/pekinson-x')) return 'pekinson-x'
   return 'home'
 }
 
@@ -31,6 +33,9 @@ if (window.location.hash.startsWith('#/case-study')) {
 function getPage(route) {
   if (route === 'contact') {
     return { Component: Contact, label: 'Get in touch', title: 'Contact — Kehinde Okunola', path: '/contact' }
+  }
+  if (route === 'pekinson-x') {
+    return { Component: PekinsonX, label: 'Pekinson X', title: 'Pekinson X — Kehinde Okunola', path: '/pekinson-x' }
   }
   if (route.startsWith('work/')) {
     const project = getProject(route.slice('work/'.length))
