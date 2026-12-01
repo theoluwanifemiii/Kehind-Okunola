@@ -61,12 +61,15 @@ export default function Project({ project }) {
         <Drift />
         <BackNav href={ROUTES.work} label="Back to work" />
         <div className="cs-hero">
-          <Pill dot="live">Case study · {project.category}</Pill>
+          <Pill dot="live">{project.coverVideo || project.notice ? '' : 'Case study · '}{project.category}</Pill>
           <h1 className="cs-h1">{project.title}</h1>
           <p className="cs-lede">{project.lede}</p>
-          <div className="btn-row pj-hero-btns">
-            <BehanceButton href={project.behance} />
-          </div>
+          {project.notice && <p className="pj-notice">{project.notice}</p>}
+          {project.behance && (
+            <div className="btn-row pj-hero-btns">
+              <BehanceButton href={project.behance} />
+            </div>
+          )}
           <div className="cs-meta">
             {project.meta.map((m) => (
               <div className="meta-card" key={m.label}>
@@ -75,8 +78,20 @@ export default function Project({ project }) {
               </div>
             ))}
           </div>
-          <div className="pj-cover">
-            <img src={project.cover} alt={`${project.name} cover`} />
+          <div className={`pj-cover ${project.coverVideo ? 'pj-cover-video' : ''}`}>
+            {project.coverVideo ? (
+              <video
+                src={project.coverVideo}
+                poster={project.cover}
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label={`${project.name} app walkthrough`}
+              />
+            ) : (
+              <img src={project.cover} alt={`${project.name} cover`} />
+            )}
           </div>
         </div>
       </header>
@@ -199,8 +214,11 @@ export default function Project({ project }) {
         <section className="section">
           <SectionHead
             label="Design process"
-            title="How we got there"
-            sub="A design thinking process, from understanding the people we were designing for to testing the result."
+            title={project.processTitle || 'How we got there'}
+            sub={
+              project.processSub ||
+              'A design thinking process, from understanding the people we were designing for to testing the result.'
+            }
           />
           <ol className="pj-process container-cs reveal">
             {project.process.map((p, i) => (
@@ -223,8 +241,12 @@ export default function Project({ project }) {
         <section className="section section-grey">
           <SectionHead
             label="The work"
-            title="From research to final screens"
-            sub="Highlights from the project. The full case study, with every screen, is on Behance."
+            title={project.galleryTitle || 'From research to final screens'}
+            sub={
+              project.behance
+                ? 'Highlights from the project. The full case study, with every screen, is on Behance.'
+                : 'Highlights from the design, on mobile and web.'
+            }
           />
           <div className="pj-gallery container-cs">
             {project.gallery.map((g) => (
@@ -233,9 +255,11 @@ export default function Project({ project }) {
               </div>
             ))}
           </div>
-          <div className="pj-gallery-cta reveal">
-            <BehanceButton href={project.behance}>See every screen on Behance</BehanceButton>
-          </div>
+          {project.behance && (
+            <div className="pj-gallery-cta reveal">
+              <BehanceButton href={project.behance}>See every screen on Behance</BehanceButton>
+            </div>
+          )}
         </section>
       )}
 
@@ -269,7 +293,7 @@ export default function Project({ project }) {
           <p className="contact-sub reveal">{project.conclusion}</p>
           <div className="btn-row reveal">
             <PrimaryButton href={ROUTES.contact}>Get in Touch</PrimaryButton>
-            <BehanceButton href={project.behance} />
+            {project.behance && <BehanceButton href={project.behance} />}
           </div>
 
           <a href={projectRoute(next.slug)} className="next-card reveal">

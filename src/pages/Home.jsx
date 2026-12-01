@@ -67,6 +67,24 @@ const [featured, ...others] = PROJECTS
 const pair = others.slice(0, 2)
 const rest = others.slice(2)
 
+function Cover({ project }) {
+  if (project.coverVideo) {
+    return (
+      <video
+        src={project.coverVideo}
+        poster={project.cover}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className="wc-video"
+      />
+    )
+  }
+  return <img src={project.cover} alt="" loading="lazy" decoding="async" />
+}
+
 function WorkCard({ project, num, featured = false, reverse = false }) {
   const label = String(num).padStart(2, '0')
   if (featured) {
@@ -83,7 +101,7 @@ function WorkCard({ project, num, featured = false, reverse = false }) {
           </span>
         </div>
         <div className="wc-visual wf-visual wc-cover" aria-hidden="true">
-          <img src={project.cover} alt="" loading="lazy" decoding="async" />
+          <Cover project={project} />
         </div>
       </a>
     )
@@ -98,7 +116,7 @@ function WorkCard({ project, num, featured = false, reverse = false }) {
       <h3 className="wc-title">{project.name}</h3>
       <p className="wc-desc">{project.summary}</p>
       <div className="wc-visual wc-visual-sm wc-cover" aria-hidden="true">
-        <img src={project.cover} alt="" loading="lazy" decoding="async" />
+        <Cover project={project} />
       </div>
     </a>
   )

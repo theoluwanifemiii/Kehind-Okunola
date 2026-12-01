@@ -298,5 +298,131 @@ export const PROJECTS = [
   },
 ]
 
+PROJECTS.push({
+  slug: 'square',
+  name: 'Square',
+  title: 'Every market needs a square',
+  category: 'Concept · Social',
+  tags: ['Concept', 'Social', 'Mobile & Web', 'Live Audio'],
+  summary:
+    'An unreleased social space that sits next to a trading market: live talk rooms, lasting communities and a way to meet people, not just scroll content.',
+  lede:
+    'Square is the social layer of a trading ecosystem. A feed is something you scroll; a square is somewhere you show up. It brings live talk, lasting communities and people discovery into one place, right beside the market.',
+  cover: '/work/square/poster.jpg',
+  coverVideo: '/work/square/square-motion.mp4',
+  notice:
+    'Unreleased concept. This case study explains the thinking behind the design. The assumptions below are hypotheses to test, not research findings.',
+  meta: [
+    { label: 'My role', value: 'Product Designer' },
+    { label: 'Status', value: 'Concept · Unreleased' },
+    { label: 'Platform', value: 'Mobile app and web' },
+    { label: 'Tools', value: 'Figma' },
+  ],
+  story: {
+    label: 'The idea',
+    title: 'A feed is something you scroll. A square is somewhere you show up.',
+    body: [
+      'Traders already gather to talk: in group chats, live audio rooms and community servers scattered across different apps. The conversation happens far away from where the trading happens.',
+      'Square is built on one idea: every market needs a square. A place right next to the market where people meet, talk live, and stay connected after the conversation ends.',
+    ],
+  },
+  problem: {
+    title: 'The talk lives everywhere except next to the market',
+    body: [
+      'People who trade want to hear what others think, follow people they trust and share their wins. Today that means jumping between a trading app, a chat app, a live audio app and a social feed.',
+      'Live rooms end and the energy disappears. Feeds fill up with content from strangers. Neither helps you build a circle of people you actually know.',
+    ],
+  },
+  solution: {
+    title: 'Three spaces, one square',
+    body: [
+      'Gistrooms for live talk: listen in, or hop on stage. Houses for communities that stay after the gist ends. Pals for meeting people around you, because “For You” should mean people, not more content.',
+      'Everything sits beside the market: posts can carry a trade, rooms can be about a market, and the same account works across the ecosystem.',
+    ],
+  },
+  insights: {
+    label: 'Hypotheses',
+    title: 'What the design is betting on',
+    sub: 'These are the assumptions behind the design. None of them has been tested with users yet.',
+    items: [
+      {
+        title: 'Live talk needs a place to land',
+        body: 'We believe people will come back more often if a live room leads into a lasting House, instead of ending when the host leaves.',
+      },
+      {
+        title: 'People over content',
+        body: 'We believe a swipeable “Make some friends” deck, filtered by location, will grow real circles faster than a content-first “For You” feed.',
+      },
+      {
+        title: 'Closer to the trade, more to talk about',
+        body: 'We believe sharing a trade straight into a post will start more conversations than screenshots pasted into another app.',
+      },
+    ],
+  },
+  comparison: {
+    title: 'Where people gather today',
+    sub: 'A desk review of the closest products, from public sources, to see what works and what Square should do differently.',
+    columns: ['Product', 'What it does well', 'Where it falls short', 'What Square takes from it'],
+    rows: [
+      [
+        'Stocktwits',
+        'A social network built for investors and traders, with ticker streams and interest-based communities',
+        'Text-first and ticker-focused; little live conversation',
+        'Posts tied to markets, like sharing a trade',
+      ],
+      [
+        'X Spaces',
+        'Live audio inside X: hosts, co-hosts and speakers on stage, unlimited listeners, recordings',
+        'Rooms sit inside a general-purpose feed, far from where people trade',
+        'The stage format: listen, or request to speak',
+      ],
+      [
+        'Discord',
+        'Home to many crypto trading communities, with channels for news, analysis and signals',
+        'A separate app to set up and moderate; quality varies and scams are a risk',
+        'Persistent communities, which became Houses',
+      ],
+      [
+        'Clubhouse',
+        'Popularised drop-in live audio rooms',
+        'Engagement fell after the pandemic; in 2023 it pivoted toward group chats with friends',
+        'Live alone doesn’t keep people, so pair rooms with Houses and Pals',
+      ],
+    ],
+    highlight: [
+      'Square',
+      'Live rooms, lasting Houses and people discovery in one place',
+      'Unproven: needs testing with real traders',
+      'All three pillars, right next to the market',
+    ],
+  },
+  processTitle: 'How the concept came together',
+  processSub: 'From a one-line idea to designed screens. Validating with real users is the next step.',
+  galleryTitle: 'The screens',
+  process: [
+    { step: 'Frame', items: ['Positioning: “Every market needs a square”', 'Three pillars'] },
+    { step: 'Review', items: ['Desk review of competitors', 'Patterns worth keeping'] },
+    { step: 'Design', items: ['Mobile app screens', 'Desktop web layout'] },
+    { step: 'Bring it to life', items: ['Motion walkthrough', 'Launch visuals'] },
+    { step: 'Next: validate', items: ['User interviews', 'Prototype testing'] },
+  ],
+  gallery: [
+    { src: '/work/square/mobile-screens.jpg', caption: 'Mobile: home, live Gistrooms, Make some friends, and Explore Houses' },
+    { src: '/work/square/desktop-home.jpg', caption: 'Web: home with stories, topic tabs, suggested Gistrooms and the friends deck' },
+    { src: '/work/square/desktop-pals.jpg', caption: 'Web: Make some friends, filtered by location' },
+  ],
+  outcome: {
+    title: 'What I’d test next',
+    items: [
+      { title: 'Talk to 8–10 traders', body: 'Where do they talk about trades today, and what makes them come back to a community?' },
+      { title: 'Test the friends deck', body: 'Do people understand swiping to connect, and does location matter as much as we think?' },
+      { title: 'Rooms to Houses', body: 'After a live Gistroom, do listeners join the House? That one number tests the core bet.' },
+      { title: 'Usability of the stage', body: 'Can a first-time user find a live room, join and ask to speak in under a minute?' },
+    ],
+  },
+  conclusion:
+    'Square is a bet that the people around a market matter as much as the market itself. The design is ready; the next step is putting it in front of real traders and letting what they say shape version two.',
+})
+
 export const getProject = (slug) => PROJECTS.find((p) => p.slug === slug)
 export const projectRoute = (slug) => `#/work/${slug}`
