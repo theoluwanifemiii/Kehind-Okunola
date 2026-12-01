@@ -23,7 +23,7 @@ export const PROJECTS = [
     behance: 'https://www.behance.net/gallery/168148619/ECO-HERO-Recycling-Case-Study',
     meta: [
       { label: 'My role', value: 'Project Instructor, UI/UX Design & Research' },
-      { label: 'Team', value: '16 designers and researchers' },
+      { label: 'Team', value: '12 designers and researchers' },
       { label: 'Duration', value: '2 months · 62+ screens' },
       { label: 'Tools', value: 'Figma, Google Forms, Google Docs' },
     ],
@@ -70,7 +70,7 @@ export const PROJECTS = [
         ['Waste Points Ltd', 'Lagos', 'No', 'Partners with LAWMA; technology could make individual collection easier'],
         ['Kaltani Waste Mgt', 'Ogun & Lagos', 'No', 'Runs a recycling plant; an app could make household collection more rewarding'],
       ],
-      highlight: ['Eco-Hero', 'Nationwide', 'Yes', 'User, company and agent apps, plus rewards for every item recycled'],
+      highlight: ['Eco-Hero', 'Nigeria', 'Yes', 'User, company and agent apps, plus rewards for every item recycled'],
     },
     process: [
       { step: 'Empathize', items: ['User research', 'Market research', 'Competitive analysis'] },
@@ -115,7 +115,7 @@ export const PROJECTS = [
     behance: 'https://www.behance.net/gallery/179686737/SAPA-Pay-a-QR-Code-integrated-payment-system',
     meta: [
       { label: 'My role', value: 'Team Lead, Product Designer' },
-      { label: 'Team', value: '21 designers, researchers and testers' },
+      { label: 'Team', value: '19 designers, researchers and testers' },
       { label: 'Platform', value: 'Mobile app, light and dark mode' },
       { label: 'Tools', value: 'Figma, Google Docs, Excel' },
     ],
@@ -162,7 +162,7 @@ export const PROJECTS = [
     outcome: {
       title: 'What I brought as team lead',
       items: [
-        { title: 'Led a 21-person team', body: 'Coordinated designers, researchers, a UX writer and product testers from research to final screens.' },
+        { title: 'Led a 19-person team', body: 'Coordinated designers, researchers, a UX writer and product testers from research to final screens.' },
         { title: 'Research-led decisions', body: 'Personas, user stories and journeys grounded every flow in how people actually pay.' },
         { title: 'A complete system', body: 'Design system, light and dark mode, and screens tested with real users.' },
       ],
