@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { LINKS, ROUTES } from '../content.js'
 import { PROJECTS, projectRoute } from '../projects.js'
 import { LIVE_PROJECTS, displayDomain } from '../liveProjects.js'
+import LandingSection from '../components/LandingSection.jsx'
 import { useReveal } from '../useReveal.js'
 import { Drift, Footer, HomeNav, Pill, PrimaryButton, SectionHead, SecondaryButton } from '../components/ui.jsx'
 import {
@@ -264,8 +265,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* LANDING PAGES */}
+      <LandingSection />
+
       {/* LIVE PROJECTS */}
-      <section className="section" id="live">
+      <section className="section section-grey" id="live">
         <SectionHead
           label="Live Projects"
           title={

@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const CARD_SELECTOR =
-  '.stat-card, .work-card, .bento-tile, .stage-card, .meta-card, .badge-card, .shot, .info-row, .pj-card, .pj-step, .live-card'
+  '.stat-card, .work-card, .bento-tile, .stage-card, .meta-card, .badge-card, .shot, .info-row, .pj-card, .pj-step, .live-card, .lp-card'
 
 // Fades in every `.reveal` block (and its cards) as it scrolls into view.
 // `intro` runs once on mount for above-the-fold entrance animation.
