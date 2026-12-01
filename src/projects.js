@@ -545,5 +545,9 @@ PROJECTS.push({
     'Square is a bet that the people around a market matter as much as the market itself. The design is ready; the next step is putting it in front of real traders and letting what they say shape version two.',
 })
 
+// Designs with motion come first: they are what interviewers see first.
+const ORDER = ['market', 'square', 'eco-hero', 'sapa-pay', 'one-two-way-ticketing', 'transgas']
+PROJECTS.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug))
+
 export const getProject = (slug) => PROJECTS.find((p) => p.slug === slug)
 export const projectRoute = (slug) => `#/work/${slug}`

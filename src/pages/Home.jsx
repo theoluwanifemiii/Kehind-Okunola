@@ -182,15 +182,15 @@ export default function Home() {
         </div>
 
         <div className="hero-peek">
-          <div className="peek-card peek-side">
-            <img src="/hero/eco-hero.jpg" alt="Eco-Hero recycling app case study" className="peek-img" />
-          </div>
-          <div className="peek-card peek-featured">
-            <img src="/hero/sapa-pay.jpg" alt="Sapa Pay fintech app case study" className="peek-img" />
-          </div>
-          <div className="peek-card peek-side">
-            <img src="/hero/transgas.jpg" alt="Transgas delivery app case study" className="peek-img" />
-          </div>
+          <a href={projectRoute('square')} className="peek-card peek-side" aria-label="Square case study">
+            <video src="/work/square/square-motion.mp4" poster="/work/square/poster.jpg" autoPlay muted loop playsInline className="peek-img" />
+          </a>
+          <a href="#landing" className="peek-card peek-featured" aria-label="AiD landing page">
+            <video src="/work/landing/aid-motion.mp4" poster="/work/landing/aid-poster.jpg" autoPlay muted loop playsInline className="peek-img peek-img-center" />
+          </a>
+          <a href={projectRoute('market')} className="peek-card peek-side" aria-label="Market case study">
+            <video src="/work/market/market-motion.mp4" poster="/work/market/poster.jpg" autoPlay muted loop playsInline className="peek-img peek-img-center" />
+          </a>
         </div>
       </section>
 
@@ -205,33 +205,6 @@ export default function Home() {
           ))}
         </div>
       </div>
-
-      {/* STATS */}
-      <section className="section">
-        <SectionHead
-          label="By the numbers"
-          title={
-            <>
-              Six years of shipping
-              <br />
-              products that matter
-            </>
-          }
-          sub="From early MVPs to enterprise platforms across Fintech, SaaS, and Health Tech."
-        />
-        <div className="stats-grid container reveal">
-          {STATS.map((stat) => (
-            <div className={`stat-card ${stat.dark ? 'stat-card-dark' : ''}`} key={stat.label}>
-              <div className="stat-num">
-                {stat.num}
-                {stat.sup && <span className="stat-sup">{stat.sup}</span>}
-              </div>
-              <div className="stat-lbl">{stat.label}</div>
-              <div className="stat-sub">{stat.sub}</div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* WORK */}
       <section className="section section-grey" id="work">
@@ -268,8 +241,35 @@ export default function Home() {
       {/* LANDING PAGES */}
       <LandingSection />
 
+      {/* STATS */}
+      <section className="section section-grey">
+        <SectionHead
+          label="By the numbers"
+          title={
+            <>
+              Six years of shipping
+              <br />
+              products that matter
+            </>
+          }
+          sub="From early MVPs to enterprise platforms across Fintech, SaaS, and Health Tech."
+        />
+        <div className="stats-grid container reveal">
+          {STATS.map((stat) => (
+            <div className={`stat-card ${stat.dark ? 'stat-card-dark' : ''}`} key={stat.label}>
+              <div className="stat-num">
+                {stat.num}
+                {stat.sup && <span className="stat-sup">{stat.sup}</span>}
+              </div>
+              <div className="stat-lbl">{stat.label}</div>
+              <div className="stat-sub">{stat.sub}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* LIVE PROJECTS */}
-      <section className="section section-grey" id="live">
+      <section className="section" id="live">
         <SectionHead
           label="Live Projects"
           title={
