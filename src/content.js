@@ -10,5 +10,6 @@ export const CONTACT_EMAIL = 'kehdedaniel@gmail.com'
 export const ROUTES = {
   home: '#/',
   work: '#work',
+  live: '#live',
   contact: '#/contact',
 }

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { LINKS, ROUTES } from '../content.js'
 import { PROJECTS, projectRoute } from '../projects.js'
+import { LIVE_PROJECTS, displayDomain } from '../liveProjects.js'
 import { useReveal } from '../useReveal.js'
 import { Drift, Footer, HomeNav, Pill, PrimaryButton, SectionHead, SecondaryButton } from '../components/ui.jsx'
 import {
@@ -149,9 +150,13 @@ export default function Home() {
             kind that build trust and get used.
           </p>
 
-          <PrimaryButton href={ROUTES.work} className="hero-btn">
-            View My Work
-          </PrimaryButton>
+          <div className="btn-row hero-btn">
+            <PrimaryButton href={ROUTES.work}>View My Work</PrimaryButton>
+            <SecondaryButton href={ROUTES.live}>
+              <span className="dot dot-live"></span>
+              Live Projects
+            </SecondaryButton>
+          </div>
         </div>
 
         <div className="hero-peek">
@@ -229,6 +234,54 @@ export default function Home() {
           </div>
           {rest.map((project, i) => (
             <WorkCard project={project} num={i + 4} featured reverse key={project.slug} />
+          ))}
+        </div>
+      </section>
+
+      {/* LIVE PROJECTS */}
+      <section className="section" id="live">
+        <SectionHead
+          label="Live Projects"
+          title={
+            <>
+              Shipped and in
+              <br />
+              people&rsquo;s hands
+            </>
+          }
+          sub="Products I designed that are live today. Click through and try them yourself."
+        />
+        <div className="live-grid container reveal">
+          {LIVE_PROJECTS.map((p) => (
+            <a href={p.url} target="_blank" rel="noreferrer" className="live-card" key={p.url}>
+              <div className="live-shot">
+                <div className="live-bar" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span className="live-url">{displayDomain(p.url)}</span>
+                </div>
+                <img src={p.image} alt={`${p.name} website`} loading="lazy" decoding="async" />
+              </div>
+              <div className="live-body">
+                <div className="live-meta">
+                  <span className="chip-badge">
+                    <span className="dot dot-live"></span>
+                    Live
+                  </span>
+                  <span className="live-cat">{p.category}</span>
+                </div>
+                <h3 className="live-title">{p.name}</h3>
+                <p className="live-desc">{p.description}</p>
+                <div className="live-foot">
+                  {p.role ? <span className="live-role">{p.role}</span> : <span></span>}
+                  <span className="live-visit">
+                    Visit site
+                    <ArrowUpRightIcon />
+                  </span>
+                </div>
+              </div>
+            </a>
           ))}
         </div>
       </section>
