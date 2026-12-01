@@ -49,4 +49,27 @@ export const LANDING_PAGES = [
       },
     ],
   },
+  {
+    id: 'wsss',
+    name: 'WSSS',
+    label: 'Ed Tech · Study abroad',
+    goal: 'A study-abroad portal page that turns curious students into sign-ups by showing the whole journey up front.',
+    video: '/work/wsss/wsss-landing-motion.mp4',
+    poster: '/work/wsss/wsss-landing-poster.jpg',
+    full: '/work/wsss/landing-full.jpg',
+    decisions: [
+      {
+        title: 'Lead with the outcome',
+        body: '“One Portal. Endless Opportunities.” and a beaming student with country flags sell the destination, not the paperwork.',
+      },
+      {
+        title: 'Proof before the ask',
+        body: 'A 95% success rate, 1,500+ partner universities and a wall of university logos build trust before students are asked to apply.',
+      },
+      {
+        title: 'The whole journey in six steps',
+        body: '“How WSSS works” lays out register, match, upload, submit, track and visa support, so nothing after sign-up feels like a surprise.',
+      },
+    ],
+  },
 ]

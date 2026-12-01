@@ -36,10 +36,18 @@ function Paragraphs({ items }) {
   ))
 }
 
-function Figure({ src, caption, priority = false }) {
+function Figure({ src, caption, video, poster, tall = false, priority = false }) {
   return (
-    <figure className="pj-figure">
-      <img src={src} alt={caption} loading={priority ? 'eager' : 'lazy'} decoding="async" />
+    <figure className={`pj-figure ${tall ? 'pj-figure-tall' : ''}`}>
+      {video ? (
+        <video src={video} poster={poster} autoPlay muted loop playsInline preload="metadata" aria-label={caption} />
+      ) : tall ? (
+        <div className="pj-scroll" tabIndex={0} aria-label={`${caption} (scroll to see the full page)`}>
+          <img src={src} alt={caption} loading="lazy" decoding="async" />
+        </div>
+      ) : (
+        <img src={src} alt={caption} loading={priority ? 'eager' : 'lazy'} decoding="async" />
+      )}
       <figcaption>{caption}</figcaption>
     </figure>
   )
@@ -260,7 +268,7 @@ export default function Project({ project }) {
           />
           <div className="pj-gallery container-cs">
             {project.gallery.map((g) => (
-              <div className="reveal" key={g.src}>
+              <div className="reveal" key={g.src || g.video}>
                 <Figure {...g} />
               </div>
             ))}

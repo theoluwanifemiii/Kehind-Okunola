@@ -703,6 +703,8 @@ PROJECTS.push({
     { step: 'Depart', items: ['Visa support', 'Pre-departure help'] },
   ],
   gallery: [
+    { video: '/work/wsss/wsss-landing-motion.mp4', poster: '/work/wsss/wsss-landing-poster.jpg', caption: 'The landing page in motion: hero, live stats, school matching, updates, partners and the six-step journey' },
+    { src: '/work/wsss/landing-full.jpg', tall: true, caption: 'The full landing page (scroll inside the frame)' },
     { src: '/work/wsss/dashboard.jpg', caption: 'Dashboard: next steps, profile progress, suggested programmes, advisor and events' },
     { src: '/work/wsss/test-flow.jpg', caption: 'Psychometric test to suggested matches, with the deciding facts on each card' },
     { src: '/work/wsss/applications.jpg', caption: 'Applications & Offers: fee status and decision status for every school' },
@@ -710,7 +712,7 @@ PROJECTS.push({
   outcome: {
     title: 'What I delivered',
     items: [
-      { title: '90+ screens', body: 'Landing page, sign-up and recovery, psychometric test, matches, school pages, applications, documents, profile and payments.' },
+      { title: '90+ screens', body: 'A full marketing landing page, sign-up and recovery, psychometric test, matches, school pages, applications, documents, profile and payments.' },
       { title: 'One journey', body: 'A connected flow from first visit to offer letter, with the same status language everywhere.' },
       { title: 'Ready to build', body: 'Reusable cards, tables, status chips and form patterns across the student portal and a partner portal.' },
     ],
