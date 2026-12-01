@@ -14,6 +14,22 @@ export const LIVE_PROJECTS = [
     role: 'Design Lead',
   },
   {
+    name: 'MSC Merchant Portal',
+    url: 'https://msc.store/tcenter/#/',
+    image: '/live/msc-tcenter.jpg',
+    category: 'Health Tech · B2B marketplace',
+    description: 'Where suppliers, distributors and manufacturers sign up to sell to verified pharmacies, with a clear five-step onboarding.',
+    role: 'Design Lead',
+  },
+  {
+    name: 'MSC Distributor Management Centre',
+    url: 'https://msc.store/bcenter/#/login?redirect=/',
+    image: '/live/msc-bcenter.jpg',
+    category: 'Health Tech · Dashboard',
+    description: 'The dashboard distributors use to manage pharmaceutical inventory, track orders and monitor their network in real time.',
+    role: 'Design Lead',
+  },
+  {
     name: 'Finarium',
     url: 'https://thefinarium.com/',
     image: '/live/finarium.jpg',
