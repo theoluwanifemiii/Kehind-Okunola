@@ -43,6 +43,7 @@ export const LIVE_PROJECTS = [
     image: '/live/goldscarf.jpg',
     category: 'E-commerce · Fashion',
     description: 'A marketplace for designer fashion from independent brands across Africa and beyond, shipped to the UK, US, Nigeria and Europe.',
+    role: 'Product Designer',
   },
   {
     name: 'Expatray',
@@ -50,6 +51,7 @@ export const LIVE_PROJECTS = [
     image: '/live/expatray.jpg',
     category: 'Marketplace · Services',
     description: 'Connects expats, travellers and locals with verified service providers for beauty, repairs, wellness, tutoring and more.',
+    role: 'Product Designer',
   },
   {
     name: 'MyGreenwallet',
@@ -57,6 +59,7 @@ export const LIVE_PROJECTS = [
     image: '/live/greenwallet.jpg',
     category: 'Fintech · Payments',
     description: 'Send money from Nigeria to over 50 countries, use virtual cards, receive global payments and manage FX in one app.',
+    role: 'Product Designer',
   },
 ]
 
