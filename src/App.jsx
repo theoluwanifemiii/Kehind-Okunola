@@ -3,30 +3,46 @@ import gsap from 'gsap'
 import { Analytics } from '@vercel/analytics/react'
 import Preloader from './components/Preloader.jsx'
 import Home from './pages/Home.jsx'
-import CaseStudy from './pages/CaseStudy.jsx'
+import Project from './pages/Project.jsx'
 import Contact from './pages/Contact.jsx'
+import { getProject } from './projects.js'
 import './App.css'
 
 // Hash routing keeps the site deployable as static files with no server rewrites.
 // "#/..." hashes are pages; any other hash (e.g. "#work") is a section on the home page.
+// A route is a string key: 'home', 'contact' or 'work/<slug>' for a case study.
 function getRoute() {
   const hash = window.location.hash
-  if (hash.startsWith('#/case-study')) return 'case-study'
+  if (hash.startsWith('#/work/')) {
+    const slug = hash.slice('#/work/'.length).split(/[?#]/)[0]
+    if (getProject(slug)) return `work/${slug}`
+  }
   if (hash.startsWith('#/contact')) return 'contact'
   return 'home'
 }
 
+// The old PrepInterview case study link now points to the work list.
+if (window.location.hash.startsWith('#/case-study')) {
+  window.history.replaceState(null, '', '#work')
+}
+
 // `path` is what Vercel Analytics records for each page. Its automatic tracking
 // ignores the "#/..." part of the URL, so pageviews are reported from here instead.
-const PAGES = {
-  home: { Component: Home, label: 'Home', title: 'Kehinde Okunola — Product Designer & UX Lead', path: '/' },
-  'case-study': {
-    Component: CaseStudy,
-    label: 'Case study',
-    title: 'PrepInterview case study — Kehinde Okunola',
-    path: '/case-study/prepinterview',
-  },
-  contact: { Component: Contact, label: 'Get in touch', title: 'Contact — Kehinde Okunola', path: '/contact' },
+function getPage(route) {
+  if (route === 'contact') {
+    return { Component: Contact, label: 'Get in touch', title: 'Contact — Kehinde Okunola', path: '/contact' }
+  }
+  if (route.startsWith('work/')) {
+    const project = getProject(route.slice('work/'.length))
+    return {
+      Component: Project,
+      props: { project },
+      label: project.name,
+      title: `${project.name} case study — Kehinde Okunola`,
+      path: `/work/${project.slug}`,
+    }
+  }
+  return { Component: Home, label: 'Home', title: 'Kehinde Okunola — Product Designer & UX Lead', path: '/' }
 }
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -81,7 +97,7 @@ function App() {
 
   // Once the new page is rendered, jump to the requested section (e.g. "#work") or the top.
   useEffect(() => {
-    document.title = PAGES[shown].title
+    document.title = getPage(shown).title
     if (!ready) return
     const hash = window.location.hash
     const section =
@@ -108,17 +124,18 @@ function App() {
     return () => tl.kill()
   }, [shown])
 
-  const Page = PAGES[shown].Component
+  const page = getPage(shown)
+  const Page = page.Component
 
   return (
     <>
-      {ready && <Page />}
-      <Analytics route={PAGES[shown].path} path={PAGES[shown].path} />
+      {ready && <Page key={shown} {...page.props} />}
+      <Analytics route={page.path} path={page.path} />
       <div className="curtain" ref={curtain} aria-hidden="true">
         <div className="drift"></div>
         <div className="curtain-label">
           <span className="curtain-eyebrow">Kehinde Okunola</span>
-          <span className="curtain-title">{PAGES[route].label}</span>
+          <span className="curtain-title">{getPage(route).label}</span>
         </div>
       </div>
       {!done && <Preloader onReady={handleReady} onDone={handleDone} />}

@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { LINKS, ROUTES } from '../content.js'
+import { PROJECTS, projectRoute } from '../projects.js'
 import { useReveal } from '../useReveal.js'
 import { Drift, Footer, HomeNav, Pill, PrimaryButton, SectionHead, SecondaryButton } from '../components/ui.jsx'
 import {
@@ -59,6 +60,47 @@ function heroIntro(gsap) {
     .from('.marquee-wrap', { opacity: 0, duration: 0.5 }, 0.65)
     .from('.hero-peek', { opacity: 0, y: '30%', duration: 0.9, ease: 'expo.out' }, 0.65)
     .from('.peek-card', { opacity: 0, y: 40, duration: 0.7, stagger: 0.1, ease: 'power2.out' }, 0.8)
+}
+
+const [featured, ...others] = PROJECTS
+const pair = others.slice(0, 2)
+const rest = others.slice(2)
+
+function WorkCard({ project, num, featured = false, reverse = false }) {
+  const label = String(num).padStart(2, '0')
+  if (featured) {
+    return (
+      <a href={projectRoute(project.slug)} className={`work-card work-featured ${reverse ? 'work-reverse' : ''}`}>
+        <div className="wf-copy">
+          <div className="wc-num">{num === 1 ? `${label} · Featured case study` : label}</div>
+          <Tags items={project.tags} />
+          <h3 className="wf-title">{project.name}</h3>
+          <p className="wf-desc">{project.summary}</p>
+          <span className="wf-cta">
+            <span>Read Case Study</span>
+            <ArrowUpRightIcon />
+          </span>
+        </div>
+        <div className="wc-visual wf-visual wc-cover" aria-hidden="true">
+          <img src={project.cover} alt="" loading="lazy" decoding="async" />
+        </div>
+      </a>
+    )
+  }
+  return (
+    <a href={projectRoute(project.slug)} className="work-card">
+      <span className="wc-arrow" aria-hidden="true">
+        <ArrowUpRightIcon size={16} />
+      </span>
+      <div className="wc-num">{label}</div>
+      <Tags items={project.tags} />
+      <h3 className="wc-title">{project.name}</h3>
+      <p className="wc-desc">{project.summary}</p>
+      <div className="wc-visual wc-visual-sm wc-cover" aria-hidden="true">
+        <img src={project.cover} alt="" loading="lazy" decoding="async" />
+      </div>
+    </a>
+  )
 }
 
 function Tags({ items }) {
@@ -179,111 +221,15 @@ export default function Home() {
         />
 
         <div className="work-list container reveal">
-          <a href={ROUTES.caseStudy} className="work-card work-featured">
-            <div className="wf-copy">
-              <div className="wc-num">01 · Featured case study</div>
-              <Tags items={['EdTech', 'AI Powered', 'Web App', 'UX Research']} />
-              <h3 className="wf-title">
-                Revolutionizing
-                <br />
-                Interview Prep
-              </h3>
-              <p className="wf-desc">
-                Redesigning how candidates prepare for job interviews. An AI powered platform that turns
-                anxiety into confidence through smart practice flows and real time adaptive feedback.
-              </p>
-              <span className="wf-cta">
-                <span>Read Case Study</span>
-                <ArrowUpRightIcon />
-              </span>
-            </div>
-            <div className="wc-visual wf-visual" aria-hidden="true">
-              <div className="phone phone-main">
-                <div className="sk sk-dark" style={{ width: '70%' }}></div>
-                <div className="sk" style={{ width: '45%' }}></div>
-                <div className="phone-ring-box">
-                  <div className="phone-ring"></div>
-                </div>
-                <div className="phone-row"></div>
-                <div className="phone-row"></div>
-                <div className="sk sk-live" style={{ width: '50%' }}></div>
-              </div>
-              <div className="phone phone-back">
-                <div className="sk sk-dark" style={{ width: '60%' }}></div>
-                <div className="sk" style={{ width: '40%' }}></div>
-                <div className="phone-fill"></div>
-                <div className="phone-btn"></div>
-              </div>
-            </div>
-          </a>
-
+          <WorkCard project={featured} num={1} featured />
           <div className="work-pair">
-            <article className="work-card">
-              <span className="wc-arrow" aria-hidden="true">
-                <ArrowUpRightIcon size={16} />
-              </span>
-              <div className="wc-num">02</div>
-              <Tags items={['Fintech', 'B2B SaaS', 'Dashboard']} />
-              <h3 className="wc-title">Financial Analytics Dashboard</h3>
-              <p className="wc-desc">
-                Turning raw transaction data into actionable intelligence. A B2B SaaS dashboard built for
-                teams that need clarity at scale.
-              </p>
-              <div className="wc-visual wc-visual-sm" aria-hidden="true">
-                <div className="mock-window">
-                  <div className="kpi-row">
-                    {['70%', '60%', '45%'].map((w) => (
-                      <div className="kpi" key={w}>
-                        <div className="sk sk-thin" style={{ width: '50%' }}></div>
-                        <div className="sk sk-num" style={{ width: w }}></div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="bars">
-                    {[40, 65, 52, 80, 58, 90, 70].map((h, i) => (
-                      <div className={`bar ${i === 3 ? 'bar-on' : ''}`} key={i} style={{ height: `${h}%` }}></div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article className="work-card">
-              <span className="wc-arrow" aria-hidden="true">
-                <ArrowUpRightIcon size={16} />
-              </span>
-              <div className="wc-num">03</div>
-              <Tags items={['Health Tech', 'Supply Chain', 'Nigeria']} />
-              <h3 className="wc-title">Medicare Supply Chain Platform</h3>
-              <p className="wc-desc">
-                Streamlining pharmaceutical procurement across Nigeria. Connecting pharmacies, distributors
-                and health facilities in a single, seamless platform.
-              </p>
-              <div className="wc-visual wc-visual-sm" aria-hidden="true">
-                <div className="mock-window mock-split">
-                  <div className="mock-side">
-                    <div className="sk sk-dark" style={{ width: '70%' }}></div>
-                    <div className="sk sk-thin" style={{ width: '80%', marginTop: 8 }}></div>
-                    <div className="sk sk-thin" style={{ width: '60%' }}></div>
-                    <div className="sk sk-thin" style={{ width: '75%' }}></div>
-                  </div>
-                  <div className="mock-main">
-                    <div className="sk" style={{ width: '40%', background: 'rgba(11,11,10,0.14)' }}></div>
-                    {[
-                      ['50%', true],
-                      ['38%', true],
-                      ['44%', false],
-                    ].map(([w, on]) => (
-                      <div className="mock-item" key={w}>
-                        <span className={`mock-status ${on ? 'on' : ''}`}></span>
-                        <div className="sk sk-thin" style={{ width: w, background: 'rgba(11,11,10,0.12)' }}></div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </article>
+            {pair.map((project, i) => (
+              <WorkCard project={project} num={i + 2} key={project.slug} />
+            ))}
           </div>
+          {rest.map((project, i) => (
+            <WorkCard project={project} num={i + 4} featured reverse key={project.slug} />
+          ))}
         </div>
       </section>
 

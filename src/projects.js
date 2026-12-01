@@ -1,0 +1,302 @@
+// Case study content. Each project gets its own page at #/work/<slug>,
+// built by src/pages/Project.jsx. To add a project, add an entry here.
+//
+// Images are served from Behance's CDN: `be(file)` turns a Behance image file
+// name into a full URL. To use a local image instead, put it in /public and
+// pass a path like '/work/my-image.jpg'.
+
+const BEHANCE_CDN = 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/'
+const be = (file) => BEHANCE_CDN + file
+
+export const PROJECTS = [
+  {
+    slug: 'eco-hero',
+    name: 'Eco-Hero',
+    title: 'Reviving the planet earth of plastic',
+    category: 'Climate Tech · Recycling',
+    tags: ['Climate Tech', 'Mobile App', 'UX Research', 'Website'],
+    summary:
+      'A mobile app that connects people with recycling companies, so households can dispose of plastic waste properly and get paid for it.',
+    lede:
+      'Eco-Hero sits between people and recycling companies. It helps households sort and dispose of plastics, nylon, aluminium and metals, book a collection, and earn something back for every item they recycle.',
+    cover: '/hero/eco-hero.jpg',
+    behance: 'https://www.behance.net/gallery/168148619/ECO-HERO-Recycling-Case-Study',
+    meta: [
+      { label: 'My role', value: 'Project Instructor, UI/UX Design & Research' },
+      { label: 'Team', value: '16 designers and researchers' },
+      { label: 'Duration', value: '2 months · 62+ screens' },
+      { label: 'Tools', value: 'Figma, Google Forms, Google Docs' },
+    ],
+    problem: {
+      title: 'Plastic waste is choking our drains, land and sea',
+      body: [
+        'Plastic waste is a growing problem in Nigeria. It degrades land and marine life, blocks drainage systems, pollutes the air when burned, and ends up in our food chain.',
+        'Most people are neither encouraged nor shown how to dispose of waste properly, let alone recycle it. With no easy process, waste gets thrown away carelessly or burned, which only makes things worse.',
+      ],
+    },
+    solution: {
+      title: 'Make recycling easy, and worth it',
+      body: [
+        'Eco-Hero acts as the middle man between recycling companies and the people. It helps users organise their plastic waste, contact recycling companies, book a pickup and receive payment.',
+        'The idea is simple: give people value back for their waste, in cash, tokens or recharge cards. For example, ₦20 for every plastic bottle returned, so recycling becomes a habit and less plastic ends up in our drains and seas.',
+      ],
+    },
+    insights: {
+      label: 'Research',
+      title: 'What we learned before designing',
+      sub: 'We surveyed and interviewed adults aged 18 and above, ran an affinity map on the responses, and spoke to recycling companies to understand their side.',
+      items: [
+        {
+          title: 'People want to recycle, but don’t know how',
+          body: 'Survey and interview responses showed a clear gap: no simple way to sort waste, find a recycler or get anything back for the effort.',
+        },
+        {
+          title: 'Plastic production keeps climbing',
+          body: 'Online research showed plastic production grew by 13 million tons in a single year (2015 to 2016), while high population density makes waste management harder.',
+        },
+        {
+          title: 'Recyclers struggle with behaviour',
+          body: 'Recycling companies buy, process and resell waste. Their biggest challenge is getting people to clean and sort their waste before it reaches them.',
+        },
+      ],
+    },
+    comparison: {
+      title: 'Learning from local recyclers',
+      sub: 'Four Nigerian recycling businesses, how they collect, and where technology could help them reach more households.',
+      columns: ['Company', 'Based in', 'Has a mobile app', 'What we noticed'],
+      rows: [
+        ['Scrapays', 'Lagos', 'Yes', 'Good use of technology for collection, but not widely known'],
+        ['Recycle Points', 'Yaba, Lagos', 'No', 'Rewards households with vouchers and gifts, but needs an app to grow'],
+        ['Waste Points Ltd', 'Lagos', 'No', 'Partners with LAWMA; technology could make individual collection easier'],
+        ['Kaltani Waste Mgt', 'Ogun & Lagos', 'No', 'Runs a recycling plant; an app could make household collection more rewarding'],
+      ],
+      highlight: ['Eco-Hero', 'Nationwide', 'Yes', 'User, company and agent apps, plus rewards for every item recycled'],
+    },
+    process: [
+      { step: 'Empathize', items: ['User research', 'Market research', 'Competitive analysis'] },
+      { step: 'Define', items: ['User personas', 'Empathy mapping', 'Problem statement'] },
+      { step: 'Ideate', items: ['Brainstorming sessions', 'User flows', 'User journeys'] },
+      { step: 'Prototype', items: ['Low fidelity wireframes', 'High fidelity designs'] },
+      { step: 'Test', items: ['A/B testing'] },
+    ],
+    gallery: [
+      { src: be('4c400a168148619.643590ef3e8e0.jpg'), caption: 'Empathy map' },
+      { src: be('76b84e168148619.643590ef46f86.jpg'), caption: 'User journey' },
+      { src: be('e302d6168148619.643590ef3c8af.jpg'), caption: 'Sketches and accessibility considerations' },
+      { src: be('be21f2168148619.643590ef39814.jpg'), caption: 'Typography and colours' },
+      { src: be('5c3527168148619.643590ef42ef5.jpg'), caption: 'Onboarding, sign in and home screens' },
+      { src: be('3c1a32168148619.643590ef4487c.jpg'), caption: 'Company and agent screens' },
+      { src: be('e3bcb0168148619.643590ef47c0f.jpg'), caption: 'Other screens' },
+      { src: be('fb0893168148619.64371d431ab8c.jpg'), caption: 'Website landing page' },
+    ],
+    outcome: {
+      title: 'What we delivered',
+      items: [
+        { title: '62+ screens', body: 'Separate experiences for households, recycling companies and collection agents.' },
+        { title: 'A landing website', body: 'A marketing site explaining how Eco-Hero works, with app download links.' },
+        { title: 'Rewards built in', body: 'Every recycled item earns value back, turning a chore into a habit.' },
+      ],
+    },
+    conclusion:
+      'Eco-Hero turns recycling from a chore nobody knows how to do into a simple, rewarding habit, and gives recycling companies a steady, sorted supply of waste.',
+  },
+
+  {
+    slug: 'sapa-pay',
+    name: 'Sapa Pay',
+    title: 'QR code payments for a cash-scarce Nigeria',
+    category: 'Fintech · Payments',
+    tags: ['Fintech', 'Mobile App', 'QR Payments', 'Team Lead'],
+    summary:
+      'A virtual wallet with QR code payments, designed when Nigerians and small businesses were struggling to get cash.',
+    lede:
+      'Sapa Pay is a virtual wallet with built-in QR code payments. It gives people a secure, fast way to pay with their phones, so they rely less on cash and unreliable bank transfers.',
+    cover: '/hero/sapa-pay.jpg',
+    behance: 'https://www.behance.net/gallery/179686737/SAPA-Pay-a-QR-Code-integrated-payment-system',
+    meta: [
+      { label: 'My role', value: 'Team Lead, Product Designer' },
+      { label: 'Team', value: '21 designers, researchers and testers' },
+      { label: 'Platform', value: 'Mobile app, light and dark mode' },
+      { label: 'Tools', value: 'Figma, Google Docs, Excel' },
+    ],
+    story: {
+      label: 'How it started',
+      title: 'A cash crisis, overnight',
+      body: [
+        'In early 2023, Nigeria’s naira redesign and cashless policy changed how people paid for things almost overnight. Cash withdrawals were limited, bank transfers failed, queues at banks grew long, and cash became scarce just before the elections.',
+        'The policy was later reversed by the Supreme Court, but businesses and households were still feeling its effects.',
+      ],
+    },
+    problem: {
+      title: 'People couldn’t pay, and businesses couldn’t sell',
+      body: [
+        'Mrs Bola is a parent who needs to buy things without cash, because cash is scarce and bank transfers keep failing.',
+        'She is not alone. Small and medium businesses are struggling to keep running, and people in rural and urban areas alike are facing hardship because of the cash shortage.',
+      ],
+    },
+    solution: {
+      title: 'Scan, pay, done',
+      body: [
+        'We built QR code payments into a virtual wallet, so anyone with a smartphone can pay, transfer and receive money in seconds, without cash or a failing transfer.',
+        'The aim was to make Sapa Pay a trusted, flexible wallet that changes how people interact with digital payments.',
+      ],
+    },
+    process: [
+      { step: 'Research', items: ['Research plan', 'Surveys and analysis', 'Competitive analysis'] },
+      { step: 'Define', items: ['Empathy mapping', 'User personas', 'User stories', 'User journey'] },
+      { step: 'Structure', items: ['Information architecture'] },
+      { step: 'Design', items: ['Design system', 'Low fidelity', 'High fidelity', 'Dark mode'] },
+      { step: 'Test', items: ['Usability testing'] },
+    ],
+    gallery: [
+      { src: be('307051179686737.64fe633303061.jpg'), caption: 'Research plan and design thinking process' },
+      { src: be('24c96d179686737.64fe638a368e5.jpg'), caption: 'Research outcome' },
+      { src: be('7e07ab179686737.64fe65c447c19.jpg'), caption: 'User personas' },
+      { src: be('cd8c5b179686737.64fe66b6c4a16.jpg'), caption: 'Competitive analysis' },
+      { src: be('cd37cd179686737.64fe677d5f29d.jpg'), caption: 'Information architecture' },
+      { src: be('3332eb179686737.64fe6969aecff.jpg'), caption: 'Design system' },
+      { src: be('f7f096179686737.64fe6b6841fff.jpg'), caption: 'Dark mode screens' },
+      { src: be('1138b2179686737.64fe6ca3a3544.jpg'), caption: 'High fidelity screens' },
+      { src: be('e53f0a179686737.64fe6dd98fa90.jpg'), caption: 'Usability testing' },
+    ],
+    outcome: {
+      title: 'What I brought as team lead',
+      items: [
+        { title: 'Led a 21-person team', body: 'Coordinated designers, researchers, a UX writer and product testers from research to final screens.' },
+        { title: 'Research-led decisions', body: 'Personas, user stories and journeys grounded every flow in how people actually pay.' },
+        { title: 'A complete system', body: 'Design system, light and dark mode, and screens tested with real users.' },
+      ],
+    },
+    conclusion:
+      'Sapa Pay shows how a small change in how people pay, a QR code instead of cash, can keep households and small businesses moving when the system around them breaks down.',
+  },
+
+  {
+    slug: 'one-two-way-ticketing',
+    name: 'One/Two Way Ticketing',
+    title: 'Fixing the train booking gaps that wreck real trips',
+    category: 'Transport · Train booking',
+    tags: ['Transport', 'Mobile App', 'Product Design', 'Redesign'],
+    summary:
+      'A train booking app redesign built from three real journeys that went wrong: no return tickets, no seat choice and no way to order food.',
+    lede:
+      'A redesign of a Nigerian train booking app, built from three real journeys that went wrong. Each story led to a feature: round-trip booking, seat selection and meal pre-orders.',
+    cover: be('50856d218940919.67aa0cdaba2e6.png'),
+    behance: 'https://www.behance.net/gallery/218940919/OneTwo-Way-Ticketing',
+    meta: [
+      { label: 'My role', value: 'Product Designer' },
+      { label: 'Focus', value: 'Booking, seats and meals' },
+      { label: 'Platform', value: 'Mobile app' },
+      { label: 'Tools', value: 'Figma, FigJam' },
+    ],
+    stories: {
+      label: 'Three stories, three fixes',
+      title: 'Real trips, real frustrations',
+      sub: 'Instead of starting from a feature list, I started from what actually went wrong for people using the app.',
+      items: [
+        {
+          title: 'Missed my train, stuck in limbo',
+          problem:
+            'I planned a same-day trip from Kaduna to Abuja and back, but the app only allowed one-way tickets. By the time I landed in Abuja, the return train was sold out.',
+          fix: 'Round-trip booking in one transaction, so travellers secure their return before they leave.',
+          image: be('79857c218940919.67aa0cdabaffc.png'),
+        },
+        {
+          title: 'Missed the window seat',
+          problem:
+            'My dad was excited about his first train ride, but the app assigned seats automatically. There was no seat map and no way to choose a window seat.',
+          fix: 'A simple seat map, plus class selection between Economy, Business and First Class.',
+          image: be('5d6327218940919.67aa0cdab86bd.png'),
+        },
+        {
+          title: 'Hungry on the Abuja to Kaduna train',
+          problem:
+            'Fatima wanted to order food for her journey ahead of time. Once the train left, vendors took ages to arrive and the best meals were gone.',
+          fix: 'A meal pre-order system, so passengers order before boarding and get food delivered to their seat.',
+          image: be('be0cc9218940919.67aa0cdabab12.png'),
+        },
+      ],
+    },
+    gallery: [
+      { src: be('fad606218940919.67aa0cdab9611.png'), caption: 'Round-trip booking' },
+      { src: be('bb8057218940919.67aa0cdab8154.png'), caption: 'Other screens' },
+      { src: be('da0369218940919.67aa0cdab8c98.png'), caption: 'Cancel food order flow' },
+    ],
+    outcome: {
+      title: 'The results',
+      items: [
+        { title: 'Class selection made easy', body: 'Switch between Economy, Business and First Class before finalising a booking.' },
+        { title: 'More travel control', body: 'Book exactly the trip you want, one-way or round trip, without restrictions.' },
+        { title: 'Seat selection', body: 'Pick a window, aisle, front or back seat on a simple seat map.' },
+        { title: 'Meal pre-orders', body: 'Order meals ahead of the journey for a stress-free trip.' },
+      ],
+    },
+    conclusion:
+      'Small changes can make a huge difference. Each fix here came from a real trip that went wrong, and together they turn a frustrating booking app into one that lets people plan with confidence.',
+  },
+
+  {
+    slug: 'transgas',
+    name: 'Transgas',
+    title: 'Never run out of cooking gas again',
+    category: 'Utilities · Delivery',
+    tags: ['Delivery', 'Mobile App', 'UX Research', 'Project Lead'],
+    summary:
+      'A full-scale redesign of a gas ordering and delivery app, so people get cylinders refilled and delivered without queuing at gas stations.',
+    lede:
+      'Transgas lets people order new gas cylinders or refills and have them delivered to their door. No more running out mid-cooking, queuing at gas stations or carrying heavy cylinders home.',
+    cover: '/hero/transgas.jpg',
+    behance: 'https://www.behance.net/gallery/157840569/A-full-scale-redesign-of-Transgas',
+    meta: [
+      { label: 'My role', value: 'Project Lead, UI/UX Instructor' },
+      { label: 'Team', value: '7 designers and researchers' },
+      { label: 'Platform', value: 'Mobile app' },
+      { label: 'Tools', value: 'Figma, Illustrator, Google Docs' },
+    ],
+    problem: {
+      title: 'Running out of gas, with no backup',
+      body: [
+        'In May 2022, Femi came home from work and started making dinner. Fifteen minutes in, his gas ran out. With no backup and no quick way to get more, he went to bed hungry.',
+        'Buying gas in Nigeria is slow, tedious and chaotic. People queue to buy and refill cylinders, then have to carry them home themselves.',
+      ],
+    },
+    solution: {
+      title: 'Order gas like you order food',
+      body: [
+        'Transgas eases the stress of buying gas. Users order new cylinders or refills in the app, and Transgas delivers to their doorstep.',
+        'It saves time and effort, and removes the trip to the gas station entirely.',
+      ],
+    },
+    process: [
+      { step: 'Research', items: ['User surveys', 'Pain points', 'Competitive analysis'] },
+      { step: 'Define', items: ['User personas', 'Empathy mapping', 'User journey map'] },
+      { step: 'Ideate', items: ['User flow', 'Wireframes'] },
+      { step: 'Design', items: ['Style guide', 'High fidelity screens'] },
+      { step: 'Test', items: ['Usability testing', 'Iteration'] },
+    ],
+    gallery: [
+      { src: be('a68550157840569.63803d2fd9fa2.png'), caption: 'Design process' },
+      { src: be('6b2b90157840569.63803d2fdfca7.png'), caption: 'Research phase' },
+      { src: be('5264fa157840569.63803d2fd92b8.png'), caption: 'User personas' },
+      { src: be('70106a157840569.63803d2fdef72.png'), caption: 'Competitive analysis' },
+      { src: be('b41054157840569.63803d2fdb981.png'), caption: 'User flow' },
+      { src: be('468fa9157840569.63803d2fdac5d.png'), caption: 'Style guide' },
+      { src: be('ae2b1d157840569.63803d2fe2333.png'), caption: 'High fidelity screens' },
+      { src: be('199317157840569.63803d2fde1bf.png'), caption: 'Usability testing' },
+    ],
+    outcome: {
+      title: 'Lessons and next steps',
+      items: [
+        { title: 'Research first', body: 'Understanding pain points through proper user research is what leads to solutions that actually work.' },
+        { title: 'Iterate constantly', body: 'Consistent research and iteration are what make a product high quality.' },
+        { title: 'Lead through strengths', body: 'A team works best when everyone brings their unique skills to the goal.' },
+        { title: 'What’s next', body: 'More research and iteration, a full website, and working with developers to bring it to life.' },
+      ],
+    },
+    conclusion:
+      'Transgas takes one of the most frustrating chores in a Nigerian home and turns it into a few taps, with gas delivered before you run out.',
+  },
+]
+
+export const getProject = (slug) => PROJECTS.find((p) => p.slug === slug)
+export const projectRoute = (slug) => `#/work/${slug}`
