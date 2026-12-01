@@ -3288,7 +3288,10 @@ video.peek-img {
 .pj-figure-tall .pj-scroll { max-height: 820px; overflow-y: auto; overscroll-behavior: contain; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); background: #fff; }
 .pj-figure-tall .pj-scroll img { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: none; }
 @media (max-width: 700px) { .pj-figure-tall .pj-scroll { max-height: 560px; } }
-@media (min-width: 1100px) { .lp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .lp-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+  .lp-grid > * { width: calc((100% - 40px) / 3); }
+}
 
 /* ─── BEYOND DESIGN / PEKINSON X ─── */
 .bx-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }

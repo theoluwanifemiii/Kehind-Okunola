@@ -72,4 +72,50 @@ export const LANDING_PAGES = [
       },
     ],
   },
+  {
+    id: 'appglobal',
+    name: 'AppGlobal',
+    label: 'Fintech · Business payments',
+    goal: 'A payments page that speaks to individuals and businesses at once, and turns both into sign-ups.',
+    video: '/work/landing/appglobal-motion.mp4',
+    poster: '/work/landing/appglobal-poster.jpg',
+    full: '/work/landing/appglobal-full.jpg',
+    decisions: [
+      {
+        title: 'Business and Personal in one switch',
+        body: 'A toggle in the navigation lets each visitor pick their path first, so one page serves both audiences without mixing their messages.',
+      },
+      {
+        title: 'Licences before features',
+        body: 'Central Bank of Nigeria, PCI DSS and ISO 9001 badges sit right under the hero, answering “is my money safe?” before anything else.',
+      },
+      {
+        title: 'Every fee on the page',
+        body: 'Transparent Pricing lists POS, virtual account and transfer fees with their caps, so businesses can work out costs without talking to sales.',
+      },
+    ],
+  },
+  {
+    id: 'shanono',
+    name: 'Shanono',
+    label: 'Fintech · Cross-border banking',
+    goal: 'A digital bank page that makes cross-border payments feel simple and safe enough to download the app.',
+    video: '/work/landing/shanono-motion.mp4',
+    poster: '/work/landing/shanono-poster.jpg',
+    full: '/work/landing/shanono-full.jpg',
+    decisions: [
+      {
+        title: 'Name the pain, then the fix',
+        body: 'Each section sets a list of familiar problems (hidden costs, delays, fraud) against the app screen that solves them, with a clear “VS” between.',
+      },
+      {
+        title: 'Trust on a loop',
+        body: 'A scrolling “Licensed by the CBN and insured by the NDIC” ticker and partner logos like Cowrywise and Bankly keep trust visible from the first second.',
+      },
+      {
+        title: 'Real money in the visuals',
+        body: 'Transfer cards show real amounts, fees and conversions (₦2,000 sent, ₦20 converted), so visitors see exactly what using it looks like.',
+      },
+    ],
+  },
 ]
