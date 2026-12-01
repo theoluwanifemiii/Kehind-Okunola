@@ -78,7 +78,11 @@ export default function Project({ project }) {
               </div>
             ))}
           </div>
-          <div className={`pj-cover ${project.coverVideo ? 'pj-cover-video' : ''}`}>
+          <div
+            className={`pj-cover ${project.coverVideo ? 'pj-cover-video' : ''} ${
+              project.coverPortrait ? 'pj-cover-portrait' : ''
+            }`}
+          >
             {project.coverVideo ? (
               <video
                 src={project.coverVideo}

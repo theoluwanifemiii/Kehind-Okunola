@@ -310,6 +310,7 @@ PROJECTS.push({
     'Market brings everything a crypto trader does into one app: a portfolio wallet, spot and perpetual trading, memecoins, prediction markets, games, and Square, the social layer. The design challenge was making all of it feel simple, and making risk impossible to miss.',
   cover: '/work/market/poster.jpg',
   coverVideo: '/work/market/market-motion.mp4',
+  coverPortrait: true,
   notice:
     'Unreleased concept. This case study explains the thinking behind the design. The assumptions below are hypotheses to test, not research findings.',
   meta: [

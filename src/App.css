@@ -2804,3 +2804,7 @@
 .wf-visual.wc-cover:has(video) {
   height: 460px;
 }
+.pj-cover-portrait {
+  max-width: 460px;
+  background: #c9cbd2;
+}
