@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import gsap from 'gsap'
 import { Analytics } from '@vercel/analytics/react'
 import Preloader from './components/Preloader.jsx'
+import CursorBuddy from './components/CursorBuddy.jsx'
 import Home from './pages/Home.jsx'
 import Project from './pages/Project.jsx'
 import Contact from './pages/Contact.jsx'
@@ -136,6 +137,7 @@ function App() {
     <>
       {ready && <Page key={shown} {...page.props} />}
       <Analytics route={page.path} path={page.path} />
+      <CursorBuddy />
       <div className="curtain" ref={curtain} aria-hidden="true">
         <div className="drift"></div>
         <div className="curtain-label">

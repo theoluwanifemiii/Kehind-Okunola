@@ -7,6 +7,8 @@ import ProofStrip from '../components/ProofStrip.jsx'
 import BeyondSection from '../components/Beyond.jsx'
 import { PKX_ROUTE } from '../pekinsonx.js'
 import { useReveal } from '../useReveal.js'
+import { usePinSwing } from '../usePinSwing.js'
+import Pin from '../components/Pin.jsx'
 import { Drift, Footer, HomeNav, Pill, PrimaryButton, SectionHead, SecondaryButton } from '../components/ui.jsx'
 import {
   ArrowUpRightIcon,
@@ -116,7 +118,8 @@ function WorkCard({ project, num, featured = false, reverse = false }) {
   const label = String(num).padStart(2, '0')
   if (featured) {
     return (
-      <a href={projectRoute(project.slug)} className={`work-card work-featured ${reverse ? 'work-reverse' : ''}`}>
+      <a href={projectRoute(project.slug)} className={`work-card pin-card work-featured ${reverse ? 'work-reverse' : ''}`}>
+        <Pin />
         <div className="wf-copy">
           <div className="wc-num">{num === 1 ? `${label} · Featured case study` : label}</div>
           <Tags items={project.tags} />
@@ -134,7 +137,8 @@ function WorkCard({ project, num, featured = false, reverse = false }) {
     )
   }
   return (
-    <a href={projectRoute(project.slug)} className="work-card">
+    <a href={projectRoute(project.slug)} className="work-card pin-card">
+      <Pin />
       <span className="wc-arrow" aria-hidden="true">
         <ArrowUpRightIcon size={16} />
       </span>
@@ -164,6 +168,7 @@ function Tags({ items }) {
 export default function Home() {
   const scope = useRef(null)
   useReveal(scope, heroIntro)
+  usePinSwing('.pin-card')
 
   return (
     <div ref={scope}>
@@ -296,7 +301,8 @@ export default function Home() {
         />
         <div className="live-grid container reveal">
           {LIVE_PROJECTS.map((p) => (
-            <a href={p.url} target="_blank" rel="noreferrer" className="live-card" key={p.url}>
+            <a href={p.url} target="_blank" rel="noreferrer" className="live-card pin-card" key={p.url}>
+              <Pin />
               <div className="live-shot">
                 <div className="live-bar" aria-hidden="true">
                   <span></span>
