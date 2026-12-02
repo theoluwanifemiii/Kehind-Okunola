@@ -721,7 +721,77 @@ PROJECTS.push({
     'WSSS turns studying abroad from a pile of tabs and unanswered emails into one portal: find schools that fit, apply with confidence and always know where you stand.',
 })
 
-const ORDER = ['msc-website', 'market', 'square', 'wsss', 'eco-hero', 'sapa-pay', 'one-two-way-ticketing', 'transgas']
+PROJECTS.push({
+  slug: 'real-estate',
+  name: 'Real Estate App',
+  title: 'Your trusted guide in real estate',
+  category: 'Concept · PropTech',
+  tags: ['Concept', 'Real Estate', 'Mobile App', 'UI Design'],
+  summary:
+    'A mobile app for finding a home: browse listings with the key facts up front, contact the agent in one tap, and book a viewing from the property page.',
+  lede:
+    'A calm, premium way to search for property. Every listing shows price, location and the specs that matter on the card, verified homes are one filter away, and each screen leads to one clear next step.',
+  cover: '/work/realestate/poster.jpg',
+  coverVideo: '/work/realestate/realestate-motion.mp4',
+  notice:
+    'Concept design. This page walks through the design decisions; the screens have not been tested with users yet.',
+  meta: [
+    { label: 'My role', value: 'Product Designer' },
+    { label: 'Status', value: 'Concept' },
+    { label: 'Platform', value: 'iOS mobile app' },
+    { label: 'Tools', value: 'Figma' },
+  ],
+  problem: {
+    title: 'Too much scrolling, not enough facts',
+    body: [
+      'Searching for a home usually means opening listing after listing to find out how many bedrooms it has, whether it has parking, and whether it is still available.',
+      'People also want to know a listing is real before they spend time on it, and to reach the agent without hunting for contact details.',
+    ],
+  },
+  solution: {
+    title: 'The facts on the card, one step at a time',
+    body: [
+      'Listing cards carry the photo, price, location and specs (beds, baths, parking) together, with a Contact button right on the card.',
+      'The property page adds the full address, a four-tile spec grid and a short description, and ends with a single Book Now button.',
+    ],
+  },
+  insights: {
+    label: 'Key decisions',
+    title: 'What shaped the design',
+    sub: 'The choices behind the three core screens.',
+    items: [
+      {
+        title: 'Compare without opening',
+        body: 'Specs sit on every card as small chips, so people can compare homes while they scroll instead of opening each one.',
+      },
+      {
+        title: 'Trust as a filter',
+        body: 'Quick filters like “Ready to move” and “Verified” sit right under search, so trusted listings are one tap away.',
+      },
+      {
+        title: 'One bright action',
+        body: 'Lime green is saved for the one action that matters on each screen: Get Started, Contact and Book Now.',
+      },
+    ],
+  },
+  galleryTitle: 'The designs',
+  gallery: [
+    { video: '/work/realestate/realestate-motion.mp4', poster: '/work/realestate/poster.jpg', caption: 'The app in motion: onboarding, listings and property details' },
+    { src: '/work/realestate/screens.jpg', caption: 'Onboarding, the listings feed with quick filters, and the property details page' },
+  ],
+  outcome: {
+    title: 'What I delivered',
+    items: [
+      { title: 'Three core screens', body: 'Onboarding, a listings feed with search and filters, and a property details page with booking.' },
+      { title: 'A visual system', body: 'Deep olive surfaces, rounded cards, real property photography and a single lime accent for actions.' },
+      { title: 'Floating navigation', body: 'A round, floating tab bar for Home, Explore, Saved and Profile that stays out of the way of the photos.' },
+    ],
+  },
+  conclusion:
+    'This concept puts the facts people need on the first screen they see, so finding and booking a home takes a few taps instead of a long search.',
+})
+
+const ORDER = ['msc-website', 'market', 'square', 'real-estate', 'wsss', 'eco-hero', 'sapa-pay', 'one-two-way-ticketing', 'transgas']
 PROJECTS.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug))
 
 export const getProject = (slug) => PROJECTS.find((p) => p.slug === slug)
