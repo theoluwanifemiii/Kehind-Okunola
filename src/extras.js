@@ -104,7 +104,7 @@ export const FAQS = [
 ]
 
 // Paste a Cal.com or Calendly link here to show a "Book a 30-min call" button.
-export const BOOKING_URL = ''
+export const BOOKING_URL = 'https://calendly.com/kehdedaniel/new-meeting'
 
 // Paste a Spotify playlist link or ID here to show the music player.
 // e.g. 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M'
