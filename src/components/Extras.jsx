@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CONTACT_EMAIL } from '../content.js'
 import { BUILT, CLIENTS, FAQS, LEAD_STEPS, SPOTIFY_PLAYLIST, TESTIMONIALS } from '../extras.js'
 import { SectionHead } from './ui.jsx'
@@ -175,22 +175,44 @@ function playlistId(value) {
   return match ? match[1] : value.trim()
 }
 
-// Floating "What I design to" player. Collapsed by default, never autoplays,
-// and only loads Spotify once opened. Hidden until a playlist is set in extras.js.
+// Loads Spotify's iFrame API once, so the player can report play and pause.
+let spotifyApi
+function loadSpotifyApi() {
+  if (!spotifyApi) {
+    spotifyApi = new Promise((resolve, reject) => {
+      window.onSpotifyIframeApiReady = resolve
+      const script = document.createElement('script')
+      script.src = 'https://open.spotify.com/embed/iframe-api/v1'
+      script.async = true
+      script.onerror = reject
+      document.body.appendChild(script)
+    })
+  }
+  return spotifyApi
+}
+
+// Floating "What I design to" player. The Spotify logo stays on it the whole time.
+// Collapsed by default, never autoplays, and only loads Spotify once opened.
+// Keeps playing when collapsed, and rides above the footer instead of covering it.
+// Hidden until a playlist is set in extras.js.
 export function MusicPlayer() {
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
-  const [atFooter, setAtFooter] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | playing | paused
+  const [fallback, setFallback] = useState(false)
+  const [lift, setLift] = useState(0)
+  const mount = useRef(null)
+  const id = SPOTIFY_PLAYLIST ? playlistId(SPOTIFY_PLAYLIST) : ''
 
-  // Step out of the way while the footer is on screen, so it never covers it.
-  // Checked on scroll so it keeps working after page changes swap the footer.
+  // How far the footer has scrolled into view, so the player sits just above it.
   useEffect(() => {
     let frame = 0
     const check = () => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         const footer = document.querySelector('.footer')
-        setAtFooter(Boolean(footer && footer.getBoundingClientRect().top < window.innerHeight))
+        const overlap = footer ? window.innerHeight - footer.getBoundingClientRect().top : 0
+        setLift(Math.max(0, Math.round(overlap)))
       })
     }
     check()
@@ -205,26 +227,62 @@ export function MusicPlayer() {
     }
   }, [])
 
-  if (!SPOTIFY_PLAYLIST) return null
-  const id = playlistId(SPOTIFY_PLAYLIST)
+  // Create the Spotify player the first time it is opened.
+  useEffect(() => {
+    if (!loaded || fallback || !mount.current) return
+    let cancelled = false
+    loadSpotifyApi()
+      .then((IFrameAPI) => {
+        if (cancelled || !mount.current) return
+        IFrameAPI.createController(
+          mount.current,
+          { uri: `spotify:playlist:${id}`, width: '100%', height: 352 },
+          (controller) => {
+            controller.addListener('playback_update', (e) => {
+              setStatus(e.data.isPaused ? 'paused' : 'playing')
+            })
+          }
+        )
+      })
+      .catch(() => setFallback(true))
+    return () => {
+      cancelled = true
+    }
+  }, [loaded, fallback, id])
+
+  if (!id) return null
 
   const toggle = () => {
     setOpen((o) => !o)
     setLoaded(true)
   }
 
+  const sub = open
+    ? 'Tap to hide'
+    : status === 'playing'
+      ? 'Playing on Spotify'
+      : status === 'paused'
+        ? 'Paused · Spotify'
+        : 'Tap to listen on Spotify'
+
   return (
-    <div className={`music ${open ? 'is-open' : ''} ${atFooter && !open ? 'is-tucked' : ''}`}>
+    <div
+      className={`music ${open ? 'is-open' : ''} ${status === 'playing' ? 'is-playing' : ''}`}
+      style={lift ? { transform: `translateY(-${lift}px)` } : undefined}
+    >
       {loaded && (
-        <div className="music-panel" hidden={!open}>
-          <iframe
-            title="Kehinde’s design playlist on Spotify"
-            src={`https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0`}
-            width="100%"
-            height="352"
-            loading="lazy"
-            allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          ></iframe>
+        <div className={`music-panel ${open ? '' : 'is-hidden'}`} aria-hidden={!open}>
+          {fallback ? (
+            <iframe
+              title="Kehinde’s design playlist on Spotify"
+              src={`https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0`}
+              width="100%"
+              height="352"
+              allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            ></iframe>
+          ) : (
+            <div ref={mount}></div>
+          )}
         </div>
       )}
       <button
@@ -232,14 +290,20 @@ export function MusicPlayer() {
         className="music-toggle"
         onClick={toggle}
         aria-expanded={open}
-        aria-label={open ? 'Close playlist' : 'Open the playlist I design to'}
+        aria-label={open ? 'Hide the Spotify player' : 'Open the playlist I design to on Spotify'}
       >
-        <span className={`music-icon ${open ? 'is-close' : ''}`}>{open ? <CloseIcon /> : <SpotifyIcon />}</span>
+        <span className="music-icon">
+          <SpotifyIcon />
+        </span>
         <span className="music-text">
           <span className="music-title">What I design to</span>
-          <span className="music-sub">{open ? 'Close' : 'Tap to listen'}</span>
+          <span className="music-sub">{sub}</span>
         </span>
-        {!open && (
+        {open ? (
+          <span className="music-close" aria-hidden="true">
+            <CloseIcon />
+          </span>
+        ) : (
           <span className="music-bars" aria-hidden="true">
             <i></i>
             <i></i>
