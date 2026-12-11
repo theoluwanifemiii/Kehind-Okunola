@@ -26,7 +26,7 @@ import {
   LuUsers,
   LuZap,
 } from 'react-icons/lu'
-import { FaBehance, FaCircle, FaLinkedinIn, FaStar } from 'react-icons/fa6'
+import { FaBehance, FaCircle, FaLinkedinIn, FaSpotify, FaStar } from 'react-icons/fa6'
 
 // Decorative by default, so hidden from screen readers.
 const hidden = { 'aria-hidden': true, focusable: 'false' }
@@ -67,3 +67,4 @@ export const CopyIcon = (props) => <LuCopy size={16} strokeWidth={2} {...hidden}
 export const MusicIcon = (props) => <LuMusic size={16} strokeWidth={2} {...hidden} {...props} />
 export const PlusIcon = (props) => <LuPlus size={18} strokeWidth={2} {...hidden} {...props} />
 export const CloseIcon = (props) => <LuX size={16} strokeWidth={2} {...hidden} {...props} />
+export const SpotifyIcon = (props) => <FaSpotify size={32} {...hidden} {...props} />

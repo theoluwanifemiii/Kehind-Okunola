@@ -3725,6 +3725,9 @@ a.quote-name:hover {
   width: 32px;
   height: 32px;
   border-radius: 50%;
+  color: #1db954;
+}
+.music-icon.is-close {
   background: #1db954;
   color: #000;
 }

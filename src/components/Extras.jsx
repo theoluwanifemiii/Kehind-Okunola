@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { CONTACT_EMAIL } from '../content.js'
 import { BUILT, CLIENTS, FAQS, LEAD_STEPS, SPOTIFY_PLAYLIST, TESTIMONIALS } from '../extras.js'
 import { SectionHead } from './ui.jsx'
-import { CloseIcon, CopyIcon, MusicIcon, PlusIcon } from './icons.jsx'
+import { CloseIcon, CopyIcon, PlusIcon, SpotifyIcon } from './icons.jsx'
 
 // Quiet row of company names under the hero.
 export function ClientsRow() {
@@ -234,7 +234,7 @@ export function MusicPlayer() {
         aria-expanded={open}
         aria-label={open ? 'Close playlist' : 'Open the playlist I design to'}
       >
-        <span className="music-icon">{open ? <CloseIcon /> : <MusicIcon />}</span>
+        <span className={`music-icon ${open ? 'is-close' : ''}`}>{open ? <CloseIcon /> : <SpotifyIcon />}</span>
         <span className="music-text">
           <span className="music-title">What I design to</span>
           <span className="music-sub">{open ? 'Close' : 'Tap to listen'}</span>
