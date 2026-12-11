@@ -212,6 +212,8 @@ export function MusicPlayer() {
   const indexRef = useRef(0)
   const wantPlay = useRef(false)
   const lastPos = useRef(0)
+  const pendingPlay = useRef(false)
+  const retry = useRef(0)
 
   // How far the footer has scrolled into view, so the card sits just above it.
   useEffect(() => {
@@ -239,15 +241,26 @@ export function MusicPlayer() {
   if (!MUSIC_TRACKS.length) return null
   const track = MUSIC_TRACKS[index]
 
+  // Load a song and play it once Spotify says it is ready. Spotify drops a
+  // play command sent while a song is still loading.
   const playTrack = (i) => {
     const c = controller.current
     const t = MUSIC_TRACKS[i]
     indexRef.current = i
     setIndex(i)
     lastPos.current = 0
+    wantPlay.current = true
     if (!c) return
+    pendingPlay.current = true
     c.loadUri(t.uri, false, t.startAt || 0)
-    c.play()
+    // Backup in case the ready signal never comes for this load.
+    clearTimeout(retry.current)
+    retry.current = setTimeout(() => {
+      if (pendingPlay.current) {
+        pendingPlay.current = false
+        c.play()
+      }
+    }, 2500)
   }
 
   const next = () => playTrack((indexRef.current + 1) % MUSIC_TRACKS.length)
@@ -262,7 +275,18 @@ export function MusicPlayer() {
           const el = document.createElement('div')
           host.current.appendChild(el)
           IFrameAPI.createController(el, { uri: first.uri, width: 300, height: 80 }, (c) => {
-            controller.current = c
+            let resolved = false
+            c.addListener('ready', () => {
+              controller.current = c
+              if (!resolved) {
+                resolved = true
+                resolve(c)
+              } else if (pendingPlay.current) {
+                pendingPlay.current = false
+                clearTimeout(retry.current)
+                c.play()
+              }
+            })
             c.addListener('playback_update', ({ data }) => {
               const { isPaused, position, duration } = data
               // Song finished: move on to the next one.
@@ -279,7 +303,6 @@ export function MusicPlayer() {
                 setStatus((s) => (s === 'idle' ? s : 'paused'))
               }
             })
-            resolve(c)
           })
         })
         .catch(reject)
@@ -294,10 +317,17 @@ export function MusicPlayer() {
     }
     setStatus('loading')
     try {
+      const fresh = !controller.current
       const c = await ensurePlayer()
       if (status === 'paused') {
         wantPlay.current = true
         c.resume()
+      } else if (fresh) {
+        // The song is already loaded in the new player, so just start it.
+        const t = MUSIC_TRACKS[indexRef.current]
+        wantPlay.current = true
+        c.play()
+        if (t.startAt) setTimeout(() => c.seek(t.startAt), 800)
       } else {
         playTrack(indexRef.current)
       }
