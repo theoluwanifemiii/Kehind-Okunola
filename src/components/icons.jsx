@@ -6,6 +6,10 @@ import {
   LuArrowRight,
   LuArrowUpRight,
   LuCheck,
+  LuCopy,
+  LuMusic,
+  LuPlus,
+  LuX,
   LuDownload,
   LuCode,
   LuGlobe,
@@ -59,3 +63,7 @@ export const SearchIcon = (props) => <LuSearch size={20} strokeWidth={1.8} {...h
 export const UsersIcon = (props) => <LuUsers size={20} strokeWidth={1.8} {...hidden} {...props} />
 export const VideoIcon = (props) => <LuMonitorPlay size={44} strokeWidth={1.5} {...hidden} {...props} />
 export const DownloadIcon = (props) => <LuDownload size={16} strokeWidth={2} {...hidden} {...props} />
+export const CopyIcon = (props) => <LuCopy size={16} strokeWidth={2} {...hidden} {...props} />
+export const MusicIcon = (props) => <LuMusic size={16} strokeWidth={2} {...hidden} {...props} />
+export const PlusIcon = (props) => <LuPlus size={18} strokeWidth={2} {...hidden} {...props} />
+export const CloseIcon = (props) => <LuX size={16} strokeWidth={2} {...hidden} {...props} />

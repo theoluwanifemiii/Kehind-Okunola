@@ -2,6 +2,24 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 
 const MIN_DURATION = 1.4 // seconds the counter takes to reach 90%
+const MAX_WAIT = 2500 // ms: never hold the page longer than this for assets
+const SEEN_KEY = 'ko-preloader-seen'
+
+// Returning visitors in the same browser session skip the long intro.
+function seenThisSession() {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+function markSeen() {
+  try {
+    sessionStorage.setItem(SEEN_KEY, '1')
+  } catch {
+    // Storage can be unavailable (private mode); the intro just plays again.
+  }
+}
 
 // Above-the-fold images, fetched up front so the hero doesn't pop in.
 const PRELOAD_IMAGES = ['/avatar.png', '/hero/eco-hero.jpg', '/hero/sapa-pay.jpg', '/hero/transgas.jpg']
@@ -14,8 +32,14 @@ function loadImage(src) {
   })
 }
 
-// Resolves once the document, web fonts and hero images have loaded.
+// Resolves once the document, web fonts and hero images have loaded,
+// or after MAX_WAIT, whichever comes first.
 function whenAssetsReady() {
+  const timeout = new Promise((resolve) => setTimeout(resolve, MAX_WAIT))
+  return Promise.race([assetsLoaded(), timeout])
+}
+
+function assetsLoaded() {
   const loaded =
     document.readyState === 'complete'
       ? Promise.resolve()
@@ -32,7 +56,9 @@ export default function Preloader({ onReady, onDone }) {
   const bar = useRef(null)
 
   useLayoutEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const quick = seenThisSession()
+    const reduceMotion = quick || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    markSeen()
     const progress = { value: 0 }
     const render = () => {
       const v = Math.round(progress.value)

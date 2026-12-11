@@ -9,6 +9,15 @@ import { PKX_ROUTE } from '../pekinsonx.js'
 import { useReveal } from '../useReveal.js'
 import { usePinSwing } from '../usePinSwing.js'
 import Pin from '../components/Pin.jsx'
+import {
+  BuiltSection,
+  ClientsRow,
+  CopyEmailButton,
+  FaqSection,
+  LeadSection,
+  TestimonialsSection,
+} from '../components/Extras.jsx'
+import { BOOKING_URL } from '../extras.js'
 import { Drift, Footer, HomeNav, Pill, PrimaryButton, SectionHead, SecondaryButton } from '../components/ui.jsx'
 import {
   ArrowUpRightIcon,
@@ -212,6 +221,9 @@ export default function Home() {
         <ProofStrip />
       </section>
 
+      {/* CLIENTS */}
+      <ClientsRow />
+
       {/* MARQUEE */}
       <div className="marquee-wrap" aria-hidden="true">
         <div className="marquee-track">
@@ -335,6 +347,15 @@ export default function Home() {
         </div>
       </section>
 
+      {/* HOW I LEAD */}
+      <LeadSection />
+
+      {/* I DESIGN AND BUILD */}
+      <BuiltSection />
+
+      {/* TESTIMONIALS (hidden until quotes are added) */}
+      <TestimonialsSection />
+
       {/* BEYOND DESIGN: PEKINSON X */}
       <BeyondSection />
 
@@ -443,6 +464,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <FaqSection />
+
       {/* CONTACT */}
       <div className="contact-wrap">
         <Drift />
@@ -463,12 +487,20 @@ export default function Home() {
             challenge, I&rsquo;d love to be part of the team.
           </p>
           <div className="btn-row reveal">
-            <PrimaryButton href={ROUTES.contact}>Get in Touch</PrimaryButton>
+            {BOOKING_URL ? (
+              <PrimaryButton href={BOOKING_URL} target="_blank" rel="noreferrer">
+                Book a 30-min call
+              </PrimaryButton>
+            ) : (
+              <PrimaryButton href={ROUTES.contact}>Get in Touch</PrimaryButton>
+            )}
+            <CopyEmailButton />
             <SecondaryButton href={LINKS.behance} target="_blank" rel="noreferrer">
               View Behance
               <ArrowUpRightIcon />
             </SecondaryButton>
           </div>
+          <p className="contact-note reveal">Open to full-time, contract and freelance roles · Remote or Lagos</p>
         </section>
         <Footer note="All rights reserved." links={FOOTER_LINKS} showAvatar />
       </div>

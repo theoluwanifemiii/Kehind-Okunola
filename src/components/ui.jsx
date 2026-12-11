@@ -1,4 +1,5 @@
 import { CV_URL, LINKS, ROUTES } from '../content.js'
+import LagosClock from './LagosClock.jsx'
 import { ArrowLeftIcon, BehanceIcon, DownloadIcon, LinkedInIcon } from './icons.jsx'
 
 // Animated diagonal light bands behind the grey hero areas.
@@ -108,6 +109,7 @@ export function Footer({ note, links, showAvatar = false }) {
         <span>
           © {year} Kehinde Okunola. {note}
         </span>
+        <LagosClock />
       </div>
       <nav aria-label="Social links" className="foot-links">
         {links.map((link) => (
