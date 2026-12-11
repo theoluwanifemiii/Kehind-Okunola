@@ -3681,15 +3681,17 @@ a.quote-name:hover {
   gap: 8px;
   transition: transform 0.15s ease-out;
 }
-/* Spotify's own player: off screen, never shown. */
+/* Spotify's own player. It must stay inside the viewport or Spotify won't
+   start playback, so it sits behind the card, invisible and not clickable. */
 .np-hidden {
   position: fixed;
-  left: -10000px;
-  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: -1;
   width: 300px;
   height: 80px;
   overflow: hidden;
-  opacity: 0;
+  opacity: 0.01;
   pointer-events: none;
 }
 .np-bar {
