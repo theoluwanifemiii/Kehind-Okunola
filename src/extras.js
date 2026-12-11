@@ -106,6 +106,13 @@ export const FAQS = [
 // Paste a Cal.com or Calendly link here to show a "Book a 30-min call" button.
 export const BOOKING_URL = 'https://calendly.com/kehdedaniel/new-meeting'
 
-// Paste a Spotify playlist link or ID here to show the music player.
-// e.g. 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M'
-export const SPOTIFY_PLAYLIST = '3vxotOnOGDlZXyzJPLFnm2'
+// Songs for the "What I design to" music card. Played through Spotify, but only
+// our own card shows (logo, song, play/pause, stop, next). Leave empty to hide it.
+// uri: right-click a song in Spotify > Share > Copy Song Link, then use
+// 'spotify:track:' + the ID from that link. startAt (seconds) is optional.
+export const MUSIC_TRACKS = [
+  { uri: 'spotify:track:638ugZrEcMO0xhh055CDqx', title: 'Let It Be', artist: 'Music Travel Love', startAt: 13 },
+  { uri: 'spotify:track:3CRtbOoAP82y0VbPO5j1ft', title: 'Too Sad To Cry', artist: 'Sasha Alex Sloan' },
+  { uri: 'spotify:track:0u2P5u6lvoDfwTYjAADbn4', title: 'lovely', artist: 'Billie Eilish, Khalid' },
+  { uri: 'spotify:track:70RnJj7bJB7WrnPg1IiMqU', title: 'Like You', artist: 'Tatiana Manaois' },
+]

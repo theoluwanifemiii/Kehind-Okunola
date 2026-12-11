@@ -1,8 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { CONTACT_EMAIL } from '../content.js'
-import { BUILT, CLIENTS, FAQS, LEAD_STEPS, SPOTIFY_PLAYLIST, TESTIMONIALS } from '../extras.js'
+import { BUILT, CLIENTS, FAQS, LEAD_STEPS, MUSIC_TRACKS, TESTIMONIALS } from '../extras.js'
 import { SectionHead } from './ui.jsx'
-import { CloseIcon, CopyIcon, PlusIcon, SpotifyIcon } from './icons.jsx'
+import {
+  ChevronUpIcon,
+  CopyIcon,
+  NextIcon,
+  PauseIcon,
+  PlayIcon,
+  PlusIcon,
+  SpotifyMark,
+  StopIcon,
+} from './icons.jsx'
 
 // Quiet row of company names under the hero.
 export function ClientsRow() {
@@ -170,12 +179,8 @@ export function CopyEmailButton() {
   )
 }
 
-function playlistId(value) {
-  const match = value.match(/playlist[/:]([A-Za-z0-9]+)/)
-  return match ? match[1] : value.trim()
-}
-
-// Loads Spotify's iFrame API once, so the player can report play and pause.
+// Loads Spotify's iFrame API once. Spotify plays the audio in a hidden frame;
+// only our own card is ever shown.
 let spotifyApi
 function loadSpotifyApi() {
   if (!spotifyApi) {
@@ -184,27 +189,31 @@ function loadSpotifyApi() {
       const script = document.createElement('script')
       script.src = 'https://open.spotify.com/embed/iframe-api/v1'
       script.async = true
-      script.onerror = reject
+      script.onerror = () => {
+        spotifyApi = null
+        reject(new Error('Spotify could not load'))
+      }
       document.body.appendChild(script)
     })
   }
   return spotifyApi
 }
 
-// Floating "What I design to" player. The Spotify logo stays on it the whole time.
-// Collapsed by default, never autoplays, and only loads Spotify once opened.
-// Keeps playing when collapsed, and rides above the footer instead of covering it.
-// Hidden until a playlist is set in extras.js.
+// "What I design to" music card: Spotify logo, song and artist, play/pause,
+// stop, next, and a small song list. Rides above the footer instead of covering it.
 export function MusicPlayer() {
-  const [open, setOpen] = useState(false)
-  const [loaded, setLoaded] = useState(false)
-  const [status, setStatus] = useState('idle') // idle | playing | paused
-  const [fallback, setFallback] = useState(false)
+  const [index, setIndex] = useState(0)
+  const [status, setStatus] = useState('idle') // idle | loading | playing | paused
+  const [listOpen, setListOpen] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [lift, setLift] = useState(0)
-  const mount = useRef(null)
-  const id = SPOTIFY_PLAYLIST ? playlistId(SPOTIFY_PLAYLIST) : ''
+  const host = useRef(null)
+  const controller = useRef(null)
+  const indexRef = useRef(0)
+  const wantPlay = useRef(false)
+  const lastPos = useRef(0)
 
-  // How far the footer has scrolled into view, so the player sits just above it.
+  // How far the footer has scrolled into view, so the card sits just above it.
   useEffect(() => {
     let frame = 0
     const check = () => {
@@ -227,90 +236,198 @@ export function MusicPlayer() {
     }
   }, [])
 
-  // Create the Spotify player the first time it is opened.
-  useEffect(() => {
-    if (!loaded || fallback || !mount.current) return
-    let cancelled = false
-    loadSpotifyApi()
-      .then((IFrameAPI) => {
-        if (cancelled || !mount.current) return
-        IFrameAPI.createController(
-          mount.current,
-          { uri: `spotify:playlist:${id}`, width: '100%', height: 352 },
-          (controller) => {
-            controller.addListener('playback_update', (e) => {
-              setStatus(e.data.isPaused ? 'paused' : 'playing')
-            })
-          }
-        )
-      })
-      .catch(() => setFallback(true))
-    return () => {
-      cancelled = true
-    }
-  }, [loaded, fallback, id])
+  if (!MUSIC_TRACKS.length) return null
+  const track = MUSIC_TRACKS[index]
 
-  if (!id) return null
-
-  const toggle = () => {
-    setOpen((o) => !o)
-    setLoaded(true)
+  const playTrack = (i) => {
+    const c = controller.current
+    const t = MUSIC_TRACKS[i]
+    indexRef.current = i
+    setIndex(i)
+    lastPos.current = 0
+    if (!c) return
+    c.loadUri(t.uri, false, t.startAt || 0)
+    c.play()
   }
 
-  const sub = open
-    ? 'Tap to hide'
-    : status === 'playing'
-      ? 'Playing on Spotify'
-      : status === 'paused'
-        ? 'Paused · Spotify'
-        : 'Tap to listen on Spotify'
+  const next = () => playTrack((indexRef.current + 1) % MUSIC_TRACKS.length)
+
+  // Create the hidden Spotify player on first play, then start the song.
+  const ensurePlayer = () =>
+    new Promise((resolve, reject) => {
+      if (controller.current) return resolve(controller.current)
+      loadSpotifyApi()
+        .then((IFrameAPI) => {
+          const first = MUSIC_TRACKS[indexRef.current]
+          const el = document.createElement('div')
+          host.current.appendChild(el)
+          IFrameAPI.createController(el, { uri: first.uri, width: 300, height: 80 }, (c) => {
+            controller.current = c
+            c.addListener('playback_update', ({ data }) => {
+              const { isPaused, position, duration } = data
+              // Song finished: move on to the next one.
+              if (isPaused && wantPlay.current && duration > 0 && lastPos.current > duration - 1500) {
+                lastPos.current = 0
+                next()
+                return
+              }
+              lastPos.current = position
+              if (!isPaused) {
+                wantPlay.current = true
+                setStatus('playing')
+              } else if (!wantPlay.current) {
+                setStatus((s) => (s === 'idle' ? s : 'paused'))
+              }
+            })
+            resolve(c)
+          })
+        })
+        .catch(reject)
+    })
+
+  const playPause = async () => {
+    if (status === 'playing') {
+      wantPlay.current = false
+      controller.current?.pause()
+      setStatus('paused')
+      return
+    }
+    setStatus('loading')
+    try {
+      const c = await ensurePlayer()
+      if (status === 'paused') {
+        wantPlay.current = true
+        c.resume()
+      } else {
+        playTrack(indexRef.current)
+      }
+    } catch {
+      setFailed(true)
+      setStatus('idle')
+    }
+  }
+
+  const stop = () => {
+    wantPlay.current = false
+    const c = controller.current
+    if (c) {
+      c.pause()
+      c.seek(track.startAt || 0)
+    }
+    setStatus('idle')
+  }
+
+  const pick = async (i) => {
+    setStatus('loading')
+    try {
+      await ensurePlayer()
+      wantPlay.current = true
+      playTrack(i)
+    } catch {
+      setFailed(true)
+      setStatus('idle')
+    }
+  }
+
+  const playing = status === 'playing'
+  const active = status !== 'idle'
+  const sub = failed
+    ? 'Spotify didn’t load'
+    : status === 'loading'
+      ? 'Loading…'
+      : status === 'idle'
+        ? 'Tap to play'
+        : track.artist
 
   return (
     <div
-      className={`music ${open ? 'is-open' : ''} ${status === 'playing' ? 'is-playing' : ''}`}
+      className={`np ${playing ? 'is-playing' : ''} ${active ? 'is-active' : ''} ${listOpen ? 'is-list' : ''}`}
       style={lift ? { transform: `translateY(-${lift}px)` } : undefined}
     >
-      {loaded && (
-        <div className={`music-panel ${open ? '' : 'is-hidden'}`} aria-hidden={!open}>
-          {fallback ? (
-            <iframe
-              title="Kehinde’s design playlist on Spotify"
-              src={`https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0`}
-              width="100%"
-              height="352"
-              allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            ></iframe>
-          ) : (
-            <div ref={mount}></div>
-          )}
+      {/* Spotify's own player lives here, off screen. */}
+      <div className="np-hidden" ref={host} aria-hidden="true"></div>
+
+      {listOpen && (
+        <div className="np-list" id="np-list">
+          <p className="np-head">What I design to</p>
+          <ol>
+            {MUSIC_TRACKS.map((t, i) => (
+              <li key={t.uri}>
+                <button
+                  type="button"
+                  className={i === index && active ? 'on' : ''}
+                  aria-current={i === index && active}
+                  onClick={() => pick(i)}
+                >
+                  <span className="np-n">{i + 1}</span>
+                  <span className="np-t">
+                    <b>{t.title}</b>
+                    <em>{t.artist}</em>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <p className="np-note">
+            Hearing 30-second clips? Spotify plays full songs once you’re logged in to Spotify in this browser.
+          </p>
         </div>
       )}
-      <button
-        type="button"
-        className="music-toggle"
-        onClick={toggle}
-        aria-expanded={open}
-        aria-label={open ? 'Hide the Spotify player' : 'Open the playlist I design to on Spotify'}
-      >
-        <span className="music-icon">
-          <SpotifyIcon />
-        </span>
-        <span className="music-text">
-          <span className="music-title">What I design to</span>
-          <span className="music-sub">{sub}</span>
-        </span>
-        {open ? (
-          <span className="music-close" aria-hidden="true">
-            <CloseIcon />
+
+      <div className="np-bar">
+        <button
+          type="button"
+          className="np-main"
+          onClick={playPause}
+          aria-label={`${playing ? 'Pause' : 'Play'} ${track.title} by ${track.artist} on Spotify`}
+        >
+          <span className="np-logo">
+            <SpotifyMark />
           </span>
-        ) : (
-          <span className="music-bars" aria-hidden="true">
+          <span className="np-text">
+            <b>{track.title}</b>
+            <em>{sub}</em>
+          </span>
+          <span className="np-wave" aria-hidden="true">
+            <i></i>
+            <i></i>
             <i></i>
             <i></i>
             <i></i>
           </span>
+        </button>
+        <button
+          type="button"
+          className="np-btn np-play"
+          onClick={playPause}
+          aria-label={playing ? 'Pause' : 'Play'}
+        >
+          {playing ? <PauseIcon /> : <PlayIcon />}
+        </button>
+        {active && (
+          <button type="button" className="np-btn" onClick={stop} aria-label="Stop">
+            <StopIcon />
+          </button>
         )}
-      </button>
+        <button
+          type="button"
+          className="np-btn"
+          onClick={() => (active ? next() : pick((index + 1) % MUSIC_TRACKS.length))}
+          aria-label="Next song"
+        >
+          <NextIcon />
+        </button>
+        <button
+          type="button"
+          className="np-btn np-more"
+          onClick={() => setListOpen((o) => !o)}
+          aria-label={listOpen ? 'Hide song list' : 'Show song list'}
+          aria-expanded={listOpen}
+          aria-controls="np-list"
+        >
+          <ChevronUpIcon />
+        </button>
+      </div>
     </div>
   )
 }

@@ -6,6 +6,7 @@ import {
   LuArrowRight,
   LuArrowUpRight,
   LuCheck,
+  LuChevronUp,
   LuCopy,
   LuMusic,
   LuPlus,
@@ -26,7 +27,17 @@ import {
   LuUsers,
   LuZap,
 } from 'react-icons/lu'
-import { FaBehance, FaCircle, FaLinkedinIn, FaSpotify, FaStar } from 'react-icons/fa6'
+import {
+  FaBehance,
+  FaCircle,
+  FaForwardStep,
+  FaLinkedinIn,
+  FaPause,
+  FaPlay,
+  FaSpotify,
+  FaStar,
+  FaStop,
+} from 'react-icons/fa6'
 
 // Decorative by default, so hidden from screen readers.
 const hidden = { 'aria-hidden': true, focusable: 'false' }
@@ -68,3 +79,20 @@ export const MusicIcon = (props) => <LuMusic size={16} strokeWidth={2} {...hidde
 export const PlusIcon = (props) => <LuPlus size={18} strokeWidth={2} {...hidden} {...props} />
 export const CloseIcon = (props) => <LuX size={16} strokeWidth={2} {...hidden} {...props} />
 export const SpotifyIcon = (props) => <FaSpotify size={32} {...hidden} {...props} />
+export const PlayIcon = (props) => <FaPlay size={12} {...hidden} {...props} />
+export const PauseIcon = (props) => <FaPause size={12} {...hidden} {...props} />
+export const StopIcon = (props) => <FaStop size={11} {...hidden} {...props} />
+export const NextIcon = (props) => <FaForwardStep size={13} {...hidden} {...props} />
+export const ChevronUpIcon = (props) => <LuChevronUp size={17} strokeWidth={2.2} {...hidden} {...props} />
+
+// Spotify mark: green circle with black sound bars.
+export const SpotifyMark = (props) => (
+  <svg viewBox="0 0 24 24" width="26" height="26" {...hidden} {...props}>
+    <circle cx="12" cy="12" r="12" fill="#1ed760" />
+    <g fill="none" stroke="#000" strokeLinecap="round">
+      <path d="M5.9 9.2c4-1.25 8.7-.9 12.2 1.1" strokeWidth="1.9" />
+      <path d="M6.6 12.5c3.3-.95 7.1-.65 9.9.95" strokeWidth="1.6" />
+      <path d="M7.3 15.6c2.6-.7 5.4-.45 7.6.75" strokeWidth="1.35" />
+    </g>
+  </svg>
+)
