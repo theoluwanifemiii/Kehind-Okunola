@@ -51,8 +51,34 @@ export const BUILT = [
 ]
 
 // Real quotes only. The section stays hidden until at least one is added.
-// Example shape: { quote: '…', name: 'Full Name', role: 'Founder', company: 'Company' }
-export const TESTIMONIALS = []
+// Shape: { quote, name, role, company?, url? }
+export const TESTIMONIALS = [
+  {
+    quote:
+      'I’ve had the pleasure of working with Kehinde and consistently found him to be thoughtful, collaborative, and user-focused. He translated complex problems into intuitive, impactful designs, always welcomed feedback, and was a dependable partner throughout the product development process. I’d confidently recommend him to any product team.',
+    name: 'Temitope Odiahi, MBA',
+    role: 'Product Manager',
+  },
+  {
+    quote:
+      'I’ve had the chance to work with Kehinde on two separate product design projects, and taking ownership is second nature to him. Give him the brief, and you don’t have to second-guess: he’ll take it on and do real justice to your designs.',
+    name: 'Joy Nkanu',
+    role: 'Product Manager',
+  },
+  {
+    quote:
+      'Kehinde is a well-organised, composed and professional Product Designer. He has good foresight and an interest in adding critical value to the business. He likes solving business problems that relate to user experience and user interface, and his user research experience is top notch.',
+    name: 'Gbenga Adeyemo (MCT, MVP)',
+    role: 'Analytics Engineer, Power BI Expert',
+  },
+  {
+    quote:
+      'Need designs that speak to their users effortlessly? Then Kehinde is the person you need to speak to. He has a way of making designs pop off the page whilst still making them functional and intuitive.',
+    name: 'Abdulwahab Olufolabomi Sanuth',
+    role: 'Product Marketing Manager',
+    url: 'https://www.linkedin.com/in/abdulwahab-olufolabomi-sanuth/',
+  },
+]
 
 export const FAQS = [
   {
@@ -82,4 +108,4 @@ export const BOOKING_URL = ''
 
 // Paste a Spotify playlist link or ID here to show the music player.
 // e.g. 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M'
-export const SPOTIFY_PLAYLIST = ''
+export const SPOTIFY_PLAYLIST = '3vxotOnOGDlZXyzJPLFnm2'

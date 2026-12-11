@@ -102,7 +102,13 @@ export function TestimonialsSection() {
           <figure className="bento-tile quote-card" key={t.name}>
             <blockquote className="quote-text">“{t.quote}”</blockquote>
             <figcaption className="quote-who">
-              <span className="quote-name">{t.name}</span>
+              {t.url ? (
+                <a className="quote-name" href={t.url} target="_blank" rel="noreferrer">
+                  {t.name}
+                </a>
+              ) : (
+                <span className="quote-name">{t.name}</span>
+              )}
               <span className="quote-role">
                 {t.role}
                 {t.company ? `, ${t.company}` : ''}

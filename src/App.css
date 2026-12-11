@@ -3574,6 +3574,20 @@ video.peek-img {
 .quote-name {
   font-weight: 500;
   font-size: 15px;
+  color: var(--text-ink);
+  text-decoration: none;
+}
+a.quote-name:hover {
+  text-decoration: underline;
+}
+.quote-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1100px;
+}
+@media (max-width: 800px) {
+  .quote-grid {
+    grid-template-columns: 1fr;
+  }
 }
 .quote-role {
   font-size: 14px;
